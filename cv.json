@@ -829,7 +829,8 @@
         "🧠 Combined imitation pretraining with masked PPO: game knowledge becomes pretrained embeddings, behaviour cloning learns an initial policy, and battles refine it",
         "🤖 Designed a 630K-parameter transformer policy with value and opponent-prediction heads, plus a training-only critic that sees both teams",
         "⚡ Built a parallel trainer that feeds a GPU learner from 16 CPU battle workers, training against scripted play styles and frozen snapshots of itself",
-        "🏆 The frozen 2M-decision policy won 255 of 256 test games against the original search-based bot on that bot's own team",
+        "🏆 Reached Master rank with a 1680 Elo rating and a 60% win rate",
+        "🥇 The frozen 2M-decision policy won 255 of 256 test games against the original search-based bot on that bot's own team",
         "📊 Evaluates with paired seeds, held-out team splits, Wilson confidence bounds and hash-verified checkpoints",
         "🎮 Includes a local Pokémon Showdown server so you can challenge the bot in your browser",
         "🛠️ Python, PyTorch, Gymnasium and the Pokémon Showdown simulator"
