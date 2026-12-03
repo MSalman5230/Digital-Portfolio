@@ -791,6 +791,53 @@
   ],
   "projects": [
     {
+      "name": "FM SaveLens 27",
+      "isActive": true,
+      "description": "A local, read-only save reader for Football Manager 27. It parses the game's binary save file with a Rust service and lets you search, filter and compare every player through a React interface, as a Tauri desktop app or in the browser.",
+      "highlights": [
+        "🦀 Reverse-engineered the FM27 save format and built a Rust parser that reads saves without modifying them and caches a local player index",
+        "🔍 Search and filter players by CA/PA, attributes, positions, reputation, asking price, market value and weekly wage",
+        "⚽ Rates role fit against 79 FM27 role profiles (40 in possession, 39 out of possession), with an optional FM-Arena hybrid rating",
+        "🖥️ Ships as a Tauri desktop app or a local browser app built with React 19, Tailwind CSS and shadcn/ui",
+        "✅ Validated against real FM27 saves and FMRTE exports, with automated Rust and front-end test suites",
+        "🔄 Ported and extended from my earlier FM SaveLens 24 project"
+      ],
+      "url": "https://github.com/MSalman5230/FM-SaveLens-27",
+      "github": "https://github.com/MSalman5230/FM-SaveLens-27"
+    },
+    {
+      "name": "Adwam: Sunnah Reminders",
+      "isActive": true,
+      "description": "An Android app that reminds you of Sunnah practices and Fard prayers, timed to your Hijri date and local prayer times. It needs no account, works offline after setup, and is in testing on Google Play.",
+      "highlights": [
+        "📱 Built with Expo and React Native in a TypeScript pnpm monorepo, with a Supabase backend",
+        "🕌 Shows the Sunnahs that apply right now, with prayer times for your city and the Hijri date you follow",
+        "🔔 Prayer reminders stay until you mark the prayer done, with a follow-up 15 minutes before its time ends",
+        "📚 Every reminder explains what to do and cites its source, with links to Sunnah.com and Quran.com",
+        "📊 Tracks voluntary fasts and Ramadan make-up days, and lists the next 60 days of Sunnahs",
+        "🌧️ Weather-aware reminders bring the duʿāʾ for rain after a dry week, using Open-Meteo forecasts",
+        "⚙️ Calculates calendar reminders on the phone, so they work offline; CI and release-please automate releases"
+      ],
+      "url": "https://play.google.com/apps/testing/com.msalman5230.adwam",
+      "github": "https://github.com/MSalman5230/adwam"
+    },
+    {
+      "name": "Poke-RL: Pokémon Battle AI",
+      "isActive": true,
+      "description": "An offline reinforcement learning bot for Pokémon Champions singles battles. It plays complete battles: team preview, lead selection, moves, switches and Mega Evolution. It learns from demonstrations first, then improves with PPO in thousands of simulated battles.",
+      "highlights": [
+        "🧠 Combined imitation pretraining with masked PPO: game knowledge becomes pretrained embeddings, behaviour cloning learns an initial policy, and battles refine it",
+        "🤖 Designed a 630K-parameter transformer policy with value and opponent-prediction heads, plus a training-only critic that sees both teams",
+        "⚡ Built a parallel trainer that feeds a GPU learner from 16 CPU battle workers, training against scripted play styles and frozen snapshots of itself",
+        "🏆 The frozen 2M-decision policy won 255 of 256 test games against the original search-based bot on that bot's own team",
+        "📊 Evaluates with paired seeds, held-out team splits, Wilson confidence bounds and hash-verified checkpoints",
+        "🎮 Includes a local Pokémon Showdown server so you can challenge the bot in your browser",
+        "🛠️ Python, PyTorch, Gymnasium and the Pokémon Showdown simulator"
+      ],
+      "url": "https://github.com/MSalman5230/Poke-RL",
+      "github": "https://github.com/MSalman5230/Poke-RL"
+    },
+    {
       "name": "Homelab Docker Compose Stack",
       "isActive": true,
       "description": "A comprehensive collection of production-ready Docker Compose stacks for self-hosted services, including monitoring, databases, home automation, and infrastructure management tools for personal homelab environment.",
