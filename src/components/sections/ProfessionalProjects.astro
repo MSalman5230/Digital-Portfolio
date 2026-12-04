@@ -1,75 +1,251 @@
 ---
 import Section from "../Section.astro";
+import { Icon } from "astro-icon/components";
 import { professionalProjects } from "@cv";
 
-const companies = [
-  ...new Set(professionalProjects.map(({ company }) => company)),
+const trackLabels: Record<string, string> = {
+  ai: "AI",
+  data: "Data",
+  fullstack: "Full-stack",
+};
+
+// `tracks` comes from each project file's front matter in My-Experience, primary track first.
+// Most projects list all three tracks, so the filter uses the primary one.
+const primaryTrack = (tracks: string[]) => tracks[0] ?? "";
+
+const filters = [
+  { id: "all", label: "All", count: professionalProjects.length },
+  ...Object.entries(trackLabels).map(([id, label]) => ({
+    id,
+    label,
+    count: professionalProjects.filter(({ tracks }) => primaryTrack(tracks) === id).length,
+  })),
 ];
+
+const featured = professionalProjects.filter(({ featured }) => featured);
+const others = professionalProjects.filter(({ featured }) => !featured);
 ---
 
-<Section className={Astro.props.className} title="Professional Projects">
+<Section id="projects" title="Professional projects">
   <p class="text-sm text-skin-muted">
-    Projects delivered at Helixiora and Vaultoro, spanning data platforms,
-    analytics, AI applications, and mobile products.
+    Work for clients at Helixiora and in-house at Vaultoro: the problem, what I built and how it
+    turned out.
   </p>
-  {
-    companies.map((company) => (
-      <div class="flex flex-col gap-4">
-        <h4 class="border-b border-skin-hue/20 pb-2 text-xl text-skin-hue">
-          {company}
-        </h4>
-        <ul
-          class="grid grid-cols-1 gap-4 md:grid-cols-2"
-          aria-label={`${company} professional projects`}
-        >
-          {professionalProjects
-            .filter((project) => project.company === company)
-            .map(
-              ({
-                name,
-                role,
-                description,
-                highlights,
-                outcome,
-                technologies,
-              }) => (
-                <li class="h-full">
-                  <article class="flex h-full flex-col gap-3 rounded-md bg-skin-button-muted/50 p-5 shadow-sm ring-1 ring-skin-muted">
-                    <header class="flex flex-col gap-2">
-                      <p class="text-xs font-semibold text-skin-hue">{role}</p>
-                      <h5 class="text-lg leading-snug">{name}</h5>
-                    </header>
-                    <p class="text-sm text-skin-muted">{description}</p>
-                    <p class="text-sm">
-                      <span class="font-semibold">Outcome: </span>
-                      <span class="text-skin-muted">{outcome}</span>
-                    </p>
-                    <details class="text-sm">
-                      <summary class="cursor-pointer rounded-sm font-medium text-skin-hue hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-skin-hue">
-                        My contribution
-                      </summary>
-                      <ul class="ml-4 mt-3 list-disc space-y-2 text-skin-muted">
-                        {highlights.map((highlight) => (
-                          <li>{highlight}</li>
-                        ))}
-                      </ul>
-                    </details>
-                    <ul
-                      class="mt-auto flex flex-wrap gap-2 pt-2"
-                      aria-label="Technologies used"
-                    >
-                      {technologies.map((technology) => (
-                        <li class="rounded-md border border-skin-hue/20 bg-skin-button-accent/20 px-2 py-0.5 text-xs text-skin-hue">
-                          {technology}
-                        </li>
-                      ))}
-                    </ul>
-                  </article>
-                </li>
-              ),
+
+  <div data-project-filters hidden class="print:hidden">
+    <div class="flex flex-wrap gap-2" role="group" aria-label="Filter projects by area">
+      {
+        filters.map(({ id, label, count }) => (
+          <button
+            type="button"
+            data-filter-track={id}
+            aria-pressed={id === "all" ? "true" : "false"}
+            class="rounded-full px-3 py-1 text-sm font-medium text-skin-hue ring-1 ring-inset ring-skin-hue/40 transition-colors hover:ring-skin-hue aria-pressed:bg-skin-button-accent aria-pressed:text-skin-inverted"
+          >
+            {label} <span class="opacity-70">{count}</span>
+          </button>
+        ))
+      }
+    </div>
+  </div>
+
+  <p data-company-note hidden class="text-sm text-skin-muted print:hidden">
+    Showing <strong data-company-name class="text-skin-base"></strong> projects.
+    <button type="button" data-clear-filter class="font-medium text-skin-hue underline">
+      Show all projects
+    </button>
+  </p>
+
+  <ul class="flex flex-col gap-6" aria-label="Featured projects">
+    {
+      featured.map(({ name, company, role, tracks, metric, problem, built, outcome, stack, details }) => (
+        <li data-project data-featured="true" data-track={primaryTrack(tracks)} data-company={company}>
+          <article class="flex flex-col gap-5 rounded-lg bg-skin-button-muted/50 p-5 shadow-sm ring-1 ring-skin-muted sm:p-6">
+            <header class="flex flex-col gap-1">
+              <p class="text-xs font-semibold uppercase tracking-wide text-skin-hue">
+                {company} · {trackLabels[primaryTrack(tracks)]}
+              </p>
+              <h3 class="text-xl font-semibold leading-snug">{name}</h3>
+              <p class="text-xs text-skin-muted">{role}</p>
+            </header>
+
+            <div>
+              <h4 class="text-sm font-semibold">Problem</h4>
+              <p class="mt-1 text-sm text-skin-muted">{problem}</p>
+            </div>
+
+            <div>
+              <h4 class="text-sm font-semibold">What I built</h4>
+              <ul class="mt-2 flex flex-col gap-1.5 text-sm text-skin-muted">
+                {built.map((item) => (
+                  <li class="flex gap-2">
+                    <span class="text-skin-hue" aria-hidden="true">
+                      •
+                    </span>
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div class="rounded-md border-l-4 border-skin-hue bg-skin-button-accent/10 px-4 py-3">
+              <h4 class="text-sm font-semibold">Outcome</h4>
+              {metric && (
+                <p class="mt-1 flex flex-wrap items-baseline gap-x-2">
+                  <span class="text-2xl font-bold text-skin-hue">{metric.value}</span>
+                  <span class="text-sm">{metric.label}</span>
+                </p>
+              )}
+              <p class="mt-1 text-sm text-skin-muted">{outcome}</p>
+            </div>
+
+            {details && (
+              <details class="group text-sm">
+                <summary class="flex cursor-pointer list-none items-center gap-1 rounded-sm font-medium text-skin-hue hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-skin-hue [&::-webkit-details-marker]:hidden">
+                  <Icon
+                    name="mdi:chevron-right"
+                    width={18}
+                    height={18}
+                    class="transition-transform group-open:rotate-90"
+                    aria-hidden="true"
+                  />
+                  Technical details
+                </summary>
+                <ul class="ml-6 mt-3 list-disc space-y-2 text-skin-muted marker:text-skin-hue">
+                  {details.map((detail) => (
+                    <li>{detail}</li>
+                  ))}
+                </ul>
+              </details>
             )}
-        </ul>
-      </div>
-    ))
-  }
+
+            <ul class="flex flex-wrap gap-1.5" aria-label="Stack">
+              {stack.map((tool) => (
+                <li class="rounded-md border border-skin-hue/20 bg-skin-button-accent/10 px-2 py-0.5 text-xs text-skin-hue">
+                  {tool}
+                </li>
+              ))}
+            </ul>
+          </article>
+        </li>
+      ))
+    }
+  </ul>
+
+  <h3 data-others-heading class="mt-4 text-xl font-semibold">More projects</h3>
+  <ul class="grid gap-4 sm:grid-cols-2" aria-label="More projects">
+    {
+      others.map(({ name, company, role, tracks, metric, problem, built, outcome, stack }) => (
+        <li data-project data-featured="false" data-track={primaryTrack(tracks)} data-company={company}>
+          <article class="flex h-full flex-col gap-3 rounded-lg bg-skin-button-muted/50 p-5 shadow-sm ring-1 ring-skin-muted">
+            <header class="flex flex-col gap-1">
+              <p class="text-xs font-semibold uppercase tracking-wide text-skin-hue">
+                {company} · {trackLabels[primaryTrack(tracks)]}
+              </p>
+              <h4 class="text-lg font-semibold leading-snug">{name}</h4>
+              <p class="text-xs text-skin-muted">{role}</p>
+            </header>
+            <p class="text-sm text-skin-muted">{problem}</p>
+            <ul class="flex flex-col gap-1.5 text-sm text-skin-muted" aria-label="What I built">
+              {built.map((item) => (
+                <li class="flex gap-2">
+                  <span class="text-skin-hue" aria-hidden="true">
+                    •
+                  </span>
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
+            <div class="rounded-md border-l-4 border-skin-hue bg-skin-button-accent/10 px-3 py-2">
+              {metric && (
+                <p class="flex flex-wrap items-baseline gap-x-2">
+                  <span class="text-lg font-bold text-skin-hue">{metric.value}</span>
+                  <span class="text-sm">{metric.label}</span>
+                </p>
+              )}
+              <p class="text-sm text-skin-muted">{outcome}</p>
+            </div>
+            <ul class="mt-auto flex flex-wrap gap-1.5 pt-1" aria-label="Stack">
+              {stack.map((tool) => (
+                <li class="rounded-md border border-skin-hue/20 bg-skin-button-accent/10 px-2 py-0.5 text-xs text-skin-hue">
+                  {tool}
+                </li>
+              ))}
+            </ul>
+          </article>
+        </li>
+      ))
+    }
+  </ul>
+
+  <p data-empty hidden class="text-sm text-skin-muted">No projects match this filter.</p>
 </Section>
+
+<style>
+  @media print {
+    /* Print every project, whatever filter is active. */
+    [data-project][hidden],
+    [data-others-heading][hidden] {
+      display: block !important;
+    }
+  }
+</style>
+
+<script>
+  // Filter the project cards by area (primary track) or by company.
+  // Without JavaScript the filter buttons stay hidden and every project is shown.
+  const section = document.getElementById("projects");
+
+  if (section) {
+    const cards = Array.from(section.querySelectorAll<HTMLElement>("[data-project]"));
+    const buttons = Array.from(section.querySelectorAll<HTMLButtonElement>("[data-filter-track]"));
+    const filterBar = section.querySelector<HTMLElement>("[data-project-filters]");
+    const companyNote = section.querySelector<HTMLElement>("[data-company-note]");
+    const companyName = section.querySelector<HTMLElement>("[data-company-name]");
+    const othersHeading = section.querySelector<HTMLElement>("[data-others-heading]");
+    const empty = section.querySelector<HTMLElement>("[data-empty]");
+
+    const apply = (track: string, company: string | null) => {
+      let shown = 0;
+      let shownOthers = 0;
+
+      for (const card of cards) {
+        const visible =
+          (track === "all" || card.dataset.track === track) &&
+          (company === null || card.dataset.company === company);
+        card.hidden = !visible;
+        if (visible) {
+          shown += 1;
+          if (card.dataset.featured === "false") shownOthers += 1;
+        }
+      }
+
+      for (const button of buttons) {
+        const pressed = company === null && button.dataset.filterTrack === track;
+        button.setAttribute("aria-pressed", String(pressed));
+      }
+
+      if (companyNote) companyNote.hidden = company === null;
+      if (companyName) companyName.textContent = company ?? "";
+      if (othersHeading) othersHeading.hidden = shownOthers === 0;
+      if (empty) empty.hidden = shown > 0;
+    };
+
+    if (filterBar) filterBar.hidden = false;
+
+    for (const button of buttons) {
+      button.addEventListener("click", () => apply(button.dataset.filterTrack ?? "all", null));
+    }
+
+    section
+      .querySelector("[data-clear-filter]")
+      ?.addEventListener("click", () => apply("all", null));
+
+    // Links elsewhere on the page ("AI projects", "Helixiora projects") jump here and set the filter.
+    for (const link of document.querySelectorAll<HTMLElement>("[data-show-track], [data-show-company]")) {
+      link.addEventListener("click", () =>
+        apply(link.dataset.showTrack ?? "all", link.dataset.showCompany ?? null),
+      );
+    }
+  }
+</script>

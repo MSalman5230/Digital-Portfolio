@@ -1,0 +1,43 @@
+---
+import Section from "../Section.astro";
+import { Icon } from "astro-icon/components";
+import { focusAreas } from "@cv";
+---
+
+<Section id="what-i-do" title="What I do">
+  <ul class="grid gap-4 md:grid-cols-3">
+    {
+      focusAreas.map(({ id, title, icon, summary, proof }) => (
+        <li class="flex flex-col gap-3 rounded-lg bg-skin-button-muted/50 p-5 shadow-sm ring-1 ring-skin-muted">
+          <h3 class="flex items-center gap-2 text-lg font-semibold">
+            <Icon name={icon} width={22} height={22} class="text-skin-hue" aria-hidden="true" />
+            {title}
+          </h3>
+          <p class="text-sm text-skin-muted">{summary}</p>
+          <ul class="flex flex-col gap-2 text-sm" aria-label={`${title}: examples`}>
+            {proof.map((point) => (
+              <li class="flex gap-2">
+                <Icon
+                  name="mdi:check-circle-outline"
+                  width={16}
+                  height={16}
+                  class="mt-0.5 shrink-0 text-skin-hue"
+                  aria-hidden="true"
+                />
+                <span>{point}</span>
+              </li>
+            ))}
+          </ul>
+          <a
+            href="#projects"
+            data-show-track={id}
+            class="mt-auto inline-flex items-center gap-1 pt-1 text-sm font-medium text-skin-hue hover:underline print:hidden"
+          >
+            {title} projects
+            <Icon name="ri:arrow-right-line" width={16} height={16} aria-hidden="true" />
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+</Section>

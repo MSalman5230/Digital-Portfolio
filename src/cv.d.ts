@@ -1,161 +1,120 @@
+// Shape of cv.json. The components read cv.json directly (imported as "@cv"), so this file documents it.
+// Content is copied by hand from the private My-Experience repository: profile.md and projects/*.md.
+
 export interface CV {
+  analyticsCode: string;
   basics: Basics;
+  focusAreas: Array<FocusArea>;
   work: Array<Work>;
-  volunteer: Array<Volunteer>;
-  education: Array<Education>;
-  awards: Array<Awards>;
-  certificates: Array<Certificates>;
-  publications: Array<Publications>;
-  skills: Array<Skills>;
-  languages: Array<Languages>;
-  interests: Array<Interests>;
-  references: Array<References>;
-  projects: Array<Projects>;
   professionalProjects: Array<ProfessionalProject>;
+  projects: Array<Project>;
+  moreProjects: Array<MoreProject>;
+  skills: Array<SkillGroup>;
+  education: Array<Education>;
+  certificates: Array<Certificate>;
 }
+
+type Track = "ai" | "data" | "fullstack";
+
+type DateStr = `${string}-${string}-${string}`;
 
 interface Basics {
   name: string;
   label: string;
   image: string;
   email: string;
-  phone: string;
   url: string;
+  /** Short text for search results and link previews. */
+  description: string;
+  /** Longer text shown in the About section. */
   summary: string;
-  location: Location;
-  profiles: Array<Profiles>;
+  /** One of the colour themes in globals.css. */
+  theme: string;
+  profiles: Array<Profile>;
 }
 
-interface Location {
-  address: string;
-  postalCode: string;
-  city: string;
-  countryCode: string;
-  region: string;
-}
-
-interface Profiles {
-  icon: string,
+interface Profile {
   network: string;
-  username: string;
+  icon: string;
   url: string;
+}
+
+/** A pillar in "What I do". `id` is the track its link filters the projects by. */
+interface FocusArea {
+  id: Track;
+  title: string;
+  icon: string;
+  summary: string;
+  proof: Array<string>;
+}
+
+interface Tool {
+  name: string;
+  icon?: string;
 }
 
 interface Work {
   name: string;
   position: string;
-  url: string;
+  location: string;
   startDate: DateStr;
   endDate: DateStr | null;
-  summary: string;
-}
-
-type DateStr = `${string}-${string}-${string}`;
-
-interface Volunteer {
-  organization: string;
-  position: string;
-  url: string;
-  startDate: DateStr;
-  endDate: DateStr;
-  summary: string;
-}
-
-interface Skills {
-  icon: string,
-  name: string;
-  level: string;
-  keywords: Array<string>;
-}
-
-interface Awards {
-  title: string;
-  date: string;
-  awarder: string;
-  summary: string;
-}
-
-interface Certificates {
-  name: string;
-  date: DateStr;
-  issuer: string;
-  url: string;
-}
-
-interface Publications {
-  name: string;
-  publisher: string;
-  releaseDate: DateStr;
-  url: string;
-  summary: string;
-}
-
-interface Education {
-  institution: string;
-  url: string;
-  area: string;
-  studyType: string;
-  startDate: DateStr;
-  endDate: DateStr;
-  score: string;
-  courses: Array<string>;
-}
-
-interface Languages {
-  language: Language;
-  fluency: string;
-}
-
-type Language =
-  | "Spanish"
-  | "English"
-  | "German"
-  | "France"
-  | "Italian"
-  | "Korean"
-  | "Portuguese"
-  | "Chinese"
-  | "Arabic"
-  | "Dutch"
-  | "Finnish"
-  | "Russian"
-  | "Turkish"
-  | "Hindi"
-  | "Bengali"
-  | string;
-
-interface Projects {
-  name: string;
-  isActive: boolean;
-  description: string;
-  highlights: Highlight;
-  url: string;
-  github?: string;
-  image?: {
-    url: string;
-    position: "background" | "container";
-    dark?: string;
-  };
+  /** The employer context line from profile.md. */
+  context?: string;
+  highlights: Array<string>;
+  tech: Array<Tool>;
 }
 
 interface ProfessionalProject {
   name: string;
   company: string;
+  /** From `my_role` in the project file. */
   role: string;
+  /** From the project file's front matter, primary track first. Filters use the first one. */
+  tracks: Array<Track>;
+  /** Featured projects get a full card with technical details. */
+  featured: boolean;
+  metric?: { value: string; label: string };
+  problem: string;
+  built: Array<string>;
+  outcome: string;
+  stack: Array<string>;
+  /** Featured projects only: 3 to 5 points from the project file's Details section. */
+  details?: Array<string>;
+}
+
+interface Project {
+  name: string;
+  isActive: boolean;
   description: string;
   highlights: Array<string>;
-  outcome: string;
-  technologies: Array<string>;
+  url: string;
+  github?: string;
 }
 
-interface Interests {
+/** One line in the "More on GitHub" list. Leave `url` empty when there is no public repository. */
+interface MoreProject {
   name: string;
-  keywords: Array<string>;
+  summary: string;
+  url: string;
 }
 
-interface References {
+interface SkillGroup {
   name: string;
-  reference: string;
+  items: Array<Tool>;
 }
 
-type Highlight = Array<string>;
+interface Education {
+  institution: string;
+  location: string;
+  area: string;
+  result: string;
+  note?: string;
+  startDate: DateStr;
+  endDate: DateStr;
+}
+
+interface Certificate {
+  name: string;
+  issuer: string;
+}

@@ -2,150 +2,79 @@
 import Section from "../Section.astro";
 import { Icon } from "astro-icon/components";
 
-import { projects } from "@cv";
-import { Image } from "astro:assets";
-import type { CV } from "@/cv";
-
-const personalProjects: CV["projects"] = projects;
+import { moreProjects, projects } from "@cv";
 ---
 
-<Section className={Astro.props.className} title="Personal Projects">
-  <div class="grid grid-cols-1 gap-3 md:grid-cols-2 print:flex print:flex-col">
+<Section id="personal-projects" title="Personal projects">
+  <ul class="flex flex-col gap-4">
     {
-      personalProjects.map(
-        ({ url, description, highlights, name, isActive, github, image }) => {
-          const isBackgroundImage = image && image?.position === "background";
-          const isContainerImage = image && image?.position === "container";
-          return (
-            <div
-              role="contentinfo"
-              class:list={[
-                "project-container grid-span-1 group relative flex min-h-80 flex-col overflow-hidden rounded-md bg-skin-button-muted/50 p-5 shadow-sm ring-1 ring-skin-muted",
-              ]}
-            >
-              {isBackgroundImage && (
-                <a data-src={image.url} data-fancybox="projects">
-                  <div
-                    class:list={[
-                      "absolute inset-0 transform bg-cover bg-center bg-no-repeat opacity-30 blur-sm grayscale transition-all duration-300",
-                      image.dark ? "dark:hidden" : "",
-                    ]}
-                    style={{ backgroundImage: `url(${image.url})` }}
-                  />
-                  {image.dark && (
-                    <div
-                      class="absolute inset-0 hidden transform bg-cover bg-center bg-no-repeat opacity-30 blur-sm grayscale transition-all duration-300 dark:block"
-                      style={{ backgroundImage: `url(${image.dark})` }}
-                    />
-                  )}
-                </a>
-              )}
-              <div
-                class={`relative z-10 flex items-center justify-between space-x-[10px]`}
-              >
-                <div class="flex items-center gap-2">
-                  <Icon name="mdi:folder-outline" class="size-4" />
-                  <div class="flex items-center gap-[6px]">
-                    {isActive ? (
-                      <a
-                        class="group flex items-center gap-[6px] text-lg decoration-dotted underline-offset-[5px] hover:text-skin-hue hover:underline"
-                        href={url}
-                        title={`Ver ${name}`}
-                        target="_blank"
-                      >
-                        {name}
-                        <span class="text-skin-hue transition ease-linear group-hover:-translate-y-0.5 group-hover:translate-x-0.5">
-                          <Icon name="ri:arrow-up-line" class="rotate-45" />
-                        </span>
-                      </a>
-                    ) : (
-                      <span>{name}</span>
-                    )}
-                  </div>
-                </div>
-
-                {github && (
+      projects.map(({ url, description, highlights, name, isActive, github }) => (
+        <li>
+          <article class="flex flex-col gap-3 rounded-lg bg-skin-button-muted/50 p-5 shadow-sm ring-1 ring-skin-muted sm:p-6">
+            <header class="flex items-start justify-between gap-4">
+              <h3 class="text-xl font-semibold leading-snug">
+                {isActive && url ? (
                   <a
-                    href={github}
-                    title="View slug repository on GitHub"
+                    class="group inline-flex items-center gap-1.5 decoration-dotted underline-offset-[5px] hover:text-skin-hue hover:underline"
+                    href={url}
+                    title={`Open ${name}`}
                     target="_blank"
-                    rel="noopener"
-                    class="opacity-75 transition duration-100 hover:scale-125 hover:opacity-100"
+                    rel="noopener noreferrer"
                   >
-                    <Icon name="mdi:github" width={24} height={24} />
-                  </a>
-                )}
-              </div>
-
-              <p class={`relative z-10 py-3 text-sm text-skin-base`}>
-                {description}
-              </p>
-              <ul class={`relative z-10 mt-1 text-sm text-skin-inverted`}>
-                {highlights.map((highlight) => {
-                  return <li>{highlight}</li>;
-                })}
-              </ul>
-              {isContainerImage && (
-                <a data-src={image.url} data-fancybox="projects">
-                  <Image
-                    src={image.url}
-                    alt=""
-                    width={800}
-                    height={1080}
-                    class:list={[
-                      "mt-3 max-w-full rounded-lg",
-                      image.dark ? "dark:hidden" : "",
-                    ]}
-                  />
-                  {image.dark && (
-                    <Image
-                      src={image.dark}
-                      alt=""
-                      width={800}
-                      height={1080}
-                      class="mt-3 hidden max-w-full rounded-lg dark:block"
+                    {name}
+                    <Icon
+                      name="ri:arrow-up-line"
+                      class="rotate-45 text-skin-hue transition ease-linear group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+                      aria-hidden="true"
                     />
-                  )}
+                  </a>
+                ) : (
+                  name
+                )}
+              </h3>
+              {github && (
+                <a
+                  href={github}
+                  title={`${name} on GitHub`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="shrink-0 opacity-75 transition duration-100 hover:scale-110 hover:opacity-100 print:hidden"
+                >
+                  <Icon name="mdi:github" width={24} height={24} />
                 </a>
               )}
-              {isBackgroundImage && (
-                <p class="absolute bottom-2 right-2 font-mono text-sm text-skin-muted">
-                  Click blank to enlarge
-                </p>
-              )}
-            </div>
-          );
-        },
-      )
+            </header>
+            <p class="text-sm">{description}</p>
+            <ul class="flex flex-col gap-1.5 text-sm text-skin-muted">
+              {highlights.map((highlight) => (
+                <li>{highlight}</li>
+              ))}
+            </ul>
+          </article>
+        </li>
+      ))
     }
-  </div>
+  </ul>
+
+  <h3 class="mt-4 text-xl font-semibold">More on GitHub</h3>
+  <ul class="flex flex-col divide-y divide-skin-muted/60 text-sm">
+    {
+      moreProjects.map(({ name, summary, url }) => (
+        <li class="py-2.5">
+          {url ? (
+            <a
+              href={url}
+              title={`${name} on GitHub`}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="font-medium text-skin-hue hover:underline"
+            >{`${name}:`}</a>
+          ) : (
+            <span class="font-medium">{`${name}:`}</span>
+          )}{" "}
+          <span class="text-skin-muted">{summary}</span>
+        </li>
+      ))
+    }
+  </ul>
 </Section>
-<script>
-  import { Fancybox } from "@fancyapps/ui";
-  Fancybox.bind('[data-fancybox="projects"]', { hideScrollbar: false });
-</script>
-
-<style>
-  ul {
-    @apply ml-4 list-disc space-y-1;
-    li {
-      @apply text-skin-muted;
-    }
-  }
-
-  footer {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 4px;
-    font-size: 0.6rem;
-  }
-
-  footer span {
-    border-radius: 6px;
-    background: #eee;
-    color: #444;
-    font-size: 0.6rem;
-    font-weight: 500;
-    padding: 0.2rem 0.6rem;
-  }
-</style>

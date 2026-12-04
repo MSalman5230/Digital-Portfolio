@@ -1,13 +1,12 @@
 ---
 import Section from "../Section.astro";
 
-import CV from "@cv";
-const { summary } = CV.basics;
+import { basics } from "@cv";
+const { summary } = basics;
 ---
 
 <Section title="About">
-  <p class="font-mono opacity-75 print:font-sans">
+  <p class="text-sm leading-relaxed text-skin-muted">
     {summary}
   </p>
 </Section>
-

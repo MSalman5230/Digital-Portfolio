@@ -1,795 +1,423 @@
 {
   "analyticsCode": "",
-  "pageLayout": "two-column",
   "basics": {
     "name": "Masood Salman Choudhury",
-    "label": "Senior Data Engineer & AI Solutions Architect",
+    "label": "Senior AI Engineer",
     "image": "/DP_cropped.jpg",
     "email": "MSalman5230@gmail.com",
-    "phone": "+44 7552245629",
     "url": "https://msalman.cc",
-    "summary": "Senior Data Engineer & AI Solutions Architect with 5+ years' experience delivering end-to-end data platforms and intelligent applications across fintech, SaaS, and industrial analytics. Expert in designing scalable data pipelines, building AI-powered systems and Agentic AI with LLMs and machine learning models, and deploying robust cloud-native solutions on AWS, Azure, and GCP.",
+    "description": "Masood Salman Choudhury, Senior AI Engineer: production RAG and agents, self-hosted LLMs and evaluation, plus the data platforms and apps around them.",
+    "summary": "Senior AI engineer with 6+ years in AI, data engineering and full-stack development. At Helixiora, an AI and data consultancy, I design and ship production AI for clients: a self-hosted RAG and agent platform on in-house GPUs, RAG evaluation on every pull request, and a fine-tuned LLM that raised accuracy from 90% to 98%. I also build the data platforms and apps around them, and lead a team of three engineers. Before that, I was Senior Data Engineer at Vaultoro, a fintech with 1M+ users, and started out as a data analyst.",
     "theme": "blue",
-    "location": {
-      "address": "Netherlands",
-      "city": "",
-      "countryCode": "NL",
-      "region": ""
-    },
     "profiles": [
       {
         "network": "LinkedIn",
         "icon": "mdi:linkedin",
-        "username": "MSalman5230",
-        "url": "https://linkedin.com/in/MSalman5230"
+        "url": "https://linkedin.com/in/msalman5230"
       },
       {
         "network": "GitHub",
         "icon": "mdi:github",
-        "username": "MSalman5230",
         "url": "https://github.com/MSalman5230"
-      },
-      {
-        "network": "Website",
-        "icon": "mdi:web",
-        "username": "msalman.cc",
-        "url": "https://msalman.cc"
       }
-    ],
-    "beian": {
-      "mint": "",
-      "police": ""
-    }
+    ]
   },
-
-  "education": [
+  "focusAreas": [
     {
-      "institution": "University of Liverpool",
-      "url": "",
-      "area": "MSc Business Analytics and Big Data",
-      "studyType": "Masters",
-      "startDate": "2020-11-01",
-      "endDate": "2022-02-01",
-      "result": "Distinction",
-      "location": "Liverpool, United Kingdom",
-      "keyModules": [
-        "Data Mining & Machine Learning",
-        "Big Data Analytics",
-        "Enterprise Systems with SAP",
-        "Digital Business Technology and Management",
-        "Digital Strategy"
+      "id": "ai",
+      "title": "AI",
+      "icon": "ri:sparkling-2-line",
+      "summary": "Production LLM systems: RAG and agents, self-hosted model serving, evaluation and fine-tuning.",
+      "proof": [
+        "Self-hosted RAG and agent platform, with open-source LLMs served by vLLM on in-house NVIDIA GPUs",
+        "Fine-tuned a small LLM as a language filter: accuracy 90% → 98%, sub-second inference"
       ]
     },
     {
-      "institution": "Asian Institute of Management and Technology",
-      "url": "",
-      "area": "Bachelor of Business Administration",
-      "studyType": "Bachelors",
-      "startDate": "2016-08-01",
-      "endDate": "2019-06-01",
-      "location": "Guwahati, India",
-      "keyModules": ["Statistics", "Mathematics", "Production & Operation Management"],
-      "result": "First-Class"
-    }
-  ],
-  "certificates": [
-    {
-      "name": "IBM Data Science Professional Certificate",
-      "date": "",
-      "url": "",
-      "issuer": "IBM"
+      "id": "data",
+      "title": "Data",
+      "icon": "ri:database-2-line",
+      "summary": "Data warehouses, lakehouse pipelines and BI dashboards, built to load incrementally and replay safely.",
+      "proof": [
+        "Built Vaultoro's first data warehouse, processing ~10M financial rows a day",
+        "Databricks pipeline turning tens of GBs of IoT sensor data a day into ML training data"
+      ]
     },
     {
-      "name": "Microsoft Certified: Azure Fundamentals (AZ-900)",
-      "date": "",
-      "url": "",
-      "issuer": "Microsoft"
-    },
-    {
-      "name": "Microsoft Certified: Azure AI Fundamentals (AI-900)",
-      "date": "",
-      "url": "",
-      "issuer": "Microsoft"
+      "id": "fullstack",
+      "title": "Full-stack",
+      "icon": "ri:code-s-slash-line",
+      "summary": "The apps around the models: APIs, web dashboards and mobile apps, shipped and supported in production.",
+      "proof": [
+        "AI mental-health app for iOS and Android, delivered in one month",
+        "Investment app backend processing $2M+ in monthly deposits"
+      ]
     }
   ],
   "work": [
     {
       "name": "Helixiora",
-      "position": "Senior Data Engineer & AI Solutions Architect",
-      "location_type": "Remote",
+      "position": "Senior AI Engineer",
       "location": "Netherlands",
-      "url": "",
       "startDate": "2024-04-01",
       "endDate": null,
-      "summary": "Senior data and AI lead delivering customer-facing projects end to end: scalable Azure and AWS data platforms, agentic AI and RAG, LLM fine-tuning and serving, full-stack SaaS, and secure cloud operations with strong stakeholder partnership and mentorship.",
-
-      "responsibilities": [
-        "Client Delivery & Solution Leadership: Led customer-facing project delivery by partnering with stakeholders to design and deploy innovative, end-to-end solutions across Azure and AWS, translating business problems into scalable data, AI, and platform architectures.",
-        "Data Engineering: Designed and built large-scale Azure Databricks pipelines using PySpark and SQL to ingest, clean, and transform multi-source datasets (Blob, CosmosDB); implemented real-time streaming pipelines with Kafka; and delivered curated Delta Lake layers aligned with Kimball-style dimensional modeling and data warehouse best practices to power analytics and ML workloads.",
-        "Full-Stack SaaS: Led the end-to-end development and deployment of multiple production-grade AI SaaS platforms, serving millions of users. Built full-stack solutions using FastAPI, Next.js, and React Native with Expo for Android and iOS, integrating OAuth 2.0 authentication, PostgreSQL, and Stripe to deliver secure, scalable, cloud-native products.",
-        "AI Agents: Architected and deployed multi-stage agentic RAG, Chatbot and automation systems using OpenAI Agent SDK, LangChain, LangGraph, CrewAI, Pinecone, and custom Python pipelines (Slack, Google Drive), enabling accurate context retrieval and intelligent workflow automation.",
-        "Machine Learning Engineering: Built feature-ready datasets in Delta Lake, supported downstream ML model training, and optimized vector search & reranking pipelines, accelerating model iteration cycles and improving retrieval accuracy across enterprise LLM solutions.",
-        "LLM Fine-Tuning: Fine-tuned domain-specific LLMs using Unsloth for specialized business use cases, optimized model performance with LoRA, and deployed the resulting fine-tuned models into production AI workflows, significantly improving inference accuracy.",
-        "LLM Inference & Deployment: Deployed vLLM and llama.cpp for high-performance LLM serving, optimized for low latency and high-concurrency workloads.",
-        "Infrastructure, DevOps & Security: Designed and automated CI/CD pipelines deploying containerized applications to AWS ECS using Docker, Terraform, and GitHub Actions; strengthened platform reliability with load balancing and scalable microservices; and implemented Zero-Trust controls, SSL/TLS hardening, firewall rules, and secure API gateways to ensure robust authentication, authorization, and data protection across SaaS and data platforms.",
-        "Monitoring & Observability: Set up centralized logging, metrics, and dashboards using Prometheus and Grafana, enabling real-time performance monitoring, alerting, and proactive issue resolution across production environments.",
-        "Team Leadership & Mentorship: Led and mentored junior and mid-level engineers through code reviews, architectural guidance, use of AI tools, and best-practice coaching, raising team capability and ensuring high quality engineering delivery."
+      "context": "AI and data consultancy. I scope client problems, then design, build and hand over AI solutions, data platforms and apps, and stay responsible for production fixes.",
+      "highlights": [
+        "Lead a team of three engineers; own architecture and code review",
+        "Self-hosted RAG platform on in-house GPUs · RAG evaluation on every pull request",
+        "Fine-tuned LLM 90% → 98% · AI mental-health app delivered in one month"
       ],
-      "skills": {
-        "Python": "simple-icons:python",
-        "PySpark": "simple-icons:apachespark",
-        "SQL": "mdi:database",
-        "Databricks": "simple-icons:databricks",
-        "Delta Lake": "simple-icons:delta",
-        "Kafka": "simple-icons:apachekafka",
-        "FastAPI": "simple-icons:fastapi",
-        "Next.js": "simple-icons:nextdotjs",
-        "React Native": "mdi:react",
-        "Expo": "simple-icons:expo",
-        "LangChain": "simple-icons:langchain",
-        "LangGraph": "simple-icons:langchain",
-        "CrewAI": "mdi:robot-outline",
-        "Pinecone": "mdi:database-search",
-        "PostgreSQL": "simple-icons:postgresql",
-        "MySQL": "simple-icons:mysql",
-        "Docker": "mdi:docker",
-        "AWS": "simple-icons:amazonaws",
-        "Azure": "simple-icons:microsoftazure",
-        "Terraform": "simple-icons:terraform",
-        "GitHub Actions": "simple-icons:githubactions",
-        "Git": "mdi:git",
-        "Prometheus": "simple-icons:prometheus",
-        "Grafana": "simple-icons:grafana",
-        "Nginx": "simple-icons:nginx"
-      }
+      "tech": [
+        { "name": "Python", "icon": "simple-icons:python" },
+        { "name": "LangChain", "icon": "simple-icons:langchain" },
+        { "name": "OpenAI Agents SDK", "icon": "simple-icons:openai" },
+        { "name": "vLLM" },
+        { "name": "FastAPI", "icon": "simple-icons:fastapi" },
+        { "name": "Next.js", "icon": "simple-icons:nextdotjs" },
+        { "name": "Expo", "icon": "simple-icons:expo" },
+        { "name": "Databricks", "icon": "simple-icons:databricks" },
+        { "name": "Azure", "icon": "simple-icons:microsoftazure" },
+        { "name": "AWS", "icon": "simple-icons:amazonwebservices" },
+        { "name": "Terraform", "icon": "simple-icons:terraform" },
+        { "name": "GitHub Actions", "icon": "simple-icons:githubactions" },
+        { "name": "Docker", "icon": "simple-icons:docker" }
+      ]
     },
     {
       "name": "Vaultoro",
       "position": "Senior Data Engineer",
-      "location_type": "On-Site",
       "location": "Manchester, United Kingdom",
-      "url": "",
       "startDate": "2022-02-01",
       "endDate": "2024-03-01",
-      "summary": "Architected Kimball-style warehousing and scalable financial ETL on GCP; co-led a FastAPI savings product and analytics supporting security and growth.",
-
-      "responsibilities": [
-        "Architected a Kimball-style star-schema data warehouse using Elasticsearch and BigQuery, enabling real-time KPI dashboards in Kibana and supporting data-driven decision making.",
-        "Led the design and implementation of multiple scalable ETL pipelines with Python, GCP Dataflow, Scrapy, and managed workflow orchestration with Apache Airflow, processing over 10 million financial data rows daily for real-time analytics.",
-        "Co-led the development of a secure and scalable FastAPI-based Savings Platform, delivered in 3 months and now processing $2M+ in monthly customer deposits.",
-        "Managed and optimized databases including MongoDB, PostgreSQL, Elasticsearch, and BigQuery by tuning queries, indexes, and partitions, resulting in significant performance improvements.",
-        "Conducted deep data analysis with Pandas to detect anomalies and identify potential fraud patterns, enhancing platform security.",
-        "Automated data validation workflows using Python scripts, ensuring pipeline integrity and achieving 100% uptime for critical microservices.",
-        "Deployed containerized applications with Docker and Kubernetes, ensuring high availability, scalability, and streamlined CI/CD operations.",
-        "Developed and implemented a Random Forest classification model to identify high-value clients during signup, enabling personalized onboarding experiences."
+      "context": "Fintech running a gold and cryptocurrency trading platform and an investment app, with 1M+ users.",
+      "highlights": [
+        "First data warehouse, ~10M financial rows/day",
+        "Investment app backend, $2M+ monthly deposits · Doubled fraud cases caught"
       ],
-      "skills": {
-        "Python": "simple-icons:python",
-        "Elasticsearch": "simple-icons:elasticsearch",
-        "BigQuery": "simple-icons:googlebigquery",
-        "Kibana": "simple-icons:kibana",
-        "GCP": "simple-icons:googlecloud",
-        "FastAPI": "simple-icons:fastapi",
-        "MongoDB": "simple-icons:mongodb",
-        "PostgreSQL": "simple-icons:postgresql",
-        "Apache Airflow": "simple-icons:apacheairflow",
-        "Pandas": "simple-icons:pandas",
-        "Docker": "mdi:docker",
-        "Kubernetes": "simple-icons:kubernetes"
-      }
+      "tech": [
+        { "name": "Python", "icon": "simple-icons:python" },
+        { "name": "BigQuery", "icon": "simple-icons:googlebigquery" },
+        { "name": "Apache Airflow", "icon": "simple-icons:apacheairflow" },
+        { "name": "MongoDB", "icon": "simple-icons:mongodb" },
+        { "name": "PostgreSQL", "icon": "simple-icons:postgresql" },
+        { "name": "FastAPI", "icon": "simple-icons:fastapi" },
+        { "name": "GCP", "icon": "simple-icons:googlecloud" },
+        { "name": "Docker", "icon": "simple-icons:docker" },
+        { "name": "Kubernetes", "icon": "simple-icons:kubernetes" },
+        { "name": "Scrapy", "icon": "simple-icons:scrapy" },
+        { "name": "scikit-learn", "icon": "simple-icons:scikitlearn" }
+      ]
     },
     {
       "name": "SoftCrop IT",
       "position": "Data Analyst",
-      "location_type": "On-site",
       "location": "Guwahati, India",
-      "url": "",
       "startDate": "2019-06-01",
       "endDate": "2020-10-01",
-      "summary": "Delivered actionable insights via Tableau dashboards and automated data collection processes.",
-
-             "responsibilities": [
-        "Delivered actionable insights via Tableau dashboards (waterfall/cohort analysis), improving stakeholder decision-making.",
-        "Automated competitor data scraping (Scrapy) and ETL into MySQL, reducing manual labour.",
-        "Analyzed sales and geographic data to guide strategic fibre network expansion."
-       ],
-      "skills": {
-        "Python": "simple-icons:python",
-        "Tableau": "simple-icons:tableau",
-        "MySQL": "simple-icons:mysql",
-        "Scrapy": "simple-icons:scrapy",
-        "Pandas": "simple-icons:pandas"
-      }
-    }
-  ],
-  "skills": [
-    {
-      "name": "Python",
-      "icon": "simple-icons:python",
-      "level": "Expert",
-      "keywords": [
-        "Data Engineering",
-        "Machine Learning",
-        "Backend Development",
-        "Automation"
+      "highlights": [
+        "Built Tableau dashboards (cohort, waterfall) and analysed sales and geographic data to guide fibre network expansion.",
+        "Automated competitor data scraping with Scrapy and ETL into MySQL."
+      ],
+      "tech": [
+        { "name": "Tableau", "icon": "simple-icons:tableau" },
+        { "name": "Scrapy", "icon": "simple-icons:scrapy" },
+        { "name": "MySQL", "icon": "simple-icons:mysql" }
       ]
-    },
-    {
-      "name": "Databricks",
-      "icon": "simple-icons:databricks",
-      "level": "Expert",
-      "keywords": [
-        "Data Processing",
-        "Big Data",
-        "PySpark",
-        "Delta Lake"
-      ]
-    },
-    {
-      "name": "PySpark",
-      "icon": "simple-icons:apachespark",
-      "level": "Expert",
-      "keywords": [
-        "Big Data Processing",
-        "Distributed Computing",
-        "Data Transformation",
-        "ETL Pipelines"
-      ]
-    },
-    {
-      "name": "Delta Lake",
-      "icon": "simple-icons:delta",
-      "level": "Expert",
-      "keywords": [
-        "Data Lake",
-        "ACID Transactions",
-        "Data Versioning",
-        "Big Data Storage"
-      ]
-    },
-    {
-      "name": "Langchain",
-      "icon": "simple-icons:langchain",
-      "level": "Expert",
-      "keywords": [
-        "LLM Integration",
-        "RAG Systems",
-        "AI Applications",
-        "Prompt Engineering"
-      ]
-    },
-    {
-      "name": "Pinecone",
-      "icon": "mdi:database-search",
-      "level": "Expert",
-      "keywords": [
-        "Vector Database",
-        "Semantic Search",
-        "AI Applications",
-        "RAG Systems"
-      ]
-    },
-    {
-      "name": "React Native",
-      "icon": "mdi:react",
-      "level": "Intermediate",
-      "keywords": [
-        "Mobile Development",
-        "Cross-platform",
-        "JavaScript",
-        "UI Development"
-      ]
-    },
-    {
-      "name": "PostgreSQL",
-      "icon": "simple-icons:postgresql",
-      "level": "Expert",
-      "keywords": [
-        "Database Management",
-        "SQL",
-        "Data Storage",
-        "Backend"
-      ]
-    },
-    {
-      "name": "MySQL",
-      "icon": "simple-icons:mysql",
-      "level": "Intermediate",
-      "keywords": [
-        "Database Management",
-        "SQL",
-        "Data Storage",
-        "Backend"
-      ]
-    },
-    {
-      "name": "Docker",
-      "icon": "mdi:docker",
-      "level": "Expert",
-      "keywords": [
-        "Containerization",
-        "DevOps",
-        "Deployment",
-        "Microservices"
-      ]
-    },
-    {
-      "name": "AWS",
-      "icon": "simple-icons:amazonaws",
-      "level": "Expert",
-      "keywords": [
-        "Cloud Computing",
-        "ECS",
-        "Lambda",
-        "Infrastructure"
-      ]
-    },
-    {
-      "name": "Azure",
-      "icon": "simple-icons:microsoftazure",
-      "level": "Expert",
-      "keywords": [
-        "Cloud Computing",
-        "Functions",
-        "CosmosDB",
-        "Data Platform"
-      ]
-    },
-    {
-      "name": "GCP",
-      "icon": "simple-icons:googlecloud",
-      "level": "Intermediate",
-      "keywords": [
-        "Cloud Computing",
-        "BigQuery",
-        "Dataflow",
-        "Pub/Sub"
-      ]
-    },
-    {
-      "name": "Terraform",
-      "icon": "simple-icons:terraform",
-      "level": "Intermediate",
-      "keywords": [
-        "Infrastructure as Code",
-        "DevOps",
-        "Cloud Provisioning",
-        "Automation"
-      ]
-    },
-    {
-      "name": "Git",
-      "icon": "mdi:git",
-      "level": "Expert",
-      "keywords": [
-        "Version Control",
-        "Collaboration",
-        "Source Code Management",
-        "CI/CD"
-      ]
-    },
-    {
-      "name": "Elasticsearch",
-      "icon": "simple-icons:elasticsearch",
-      "level": "Intermediate",
-      "keywords": [
-        "Search Engine",
-        "Data Indexing",
-        "Analytics",
-        "Big Data"
-      ]
-    },
-    {
-      "name": "BigQuery",
-      "icon": "simple-icons:googlebigquery",
-      "level": "Intermediate",
-      "keywords": [
-        "Data Warehouse",
-        "Big Data Analytics",
-        "SQL",
-        "Cloud Storage"
-      ]
-    },
-    {
-      "name": "FastAPI",
-      "icon": "simple-icons:fastapi",
-      "level": "Expert",
-      "keywords": [
-        "Web Framework",
-        "API Development",
-        "Python",
-        "Backend"
-      ]
-    },
-    {
-      "name": "MongoDB",
-      "icon": "simple-icons:mongodb",
-      "level": "Intermediate",
-      "keywords": [
-        "NoSQL Database",
-        "Document Storage",
-        "Data Management",
-        "Backend"
-      ]
-    },
-    {
-      "name": "Apache Airflow",
-      "icon": "simple-icons:apacheairflow",
-      "level": "Intermediate",
-      "keywords": [
-        "Workflow Orchestration",
-        "ETL Pipelines",
-        "Data Engineering",
-        "Automation"
-      ]
-    },
-    {
-      "name": "Pandas",
-      "icon": "simple-icons:pandas",
-      "level": "Expert",
-      "keywords": [
-        "Data Analysis",
-        "Data Manipulation",
-        "Python",
-        "Analytics"
-      ]
-    },
-    {
-      "name": "Kubernetes",
-      "icon": "simple-icons:kubernetes",
-      "level": "Intermediate",
-      "keywords": [
-        "Container Orchestration",
-        "DevOps",
-        "Scalability",
-        "Microservices"
-      ]
-    },
-    {
-      "name": "Tableau",
-      "icon": "simple-icons:tableau",
-      "level": "Intermediate",
-      "keywords": [
-        "Data Visualization",
-        "Business Intelligence",
-        "Analytics",
-        "Reporting"
-      ]
-    },
-         {
-       "name": "Scrapy",
-       "icon": "simple-icons:scrapy",
-       "level": "Intermediate",
-       "keywords": [
-         "Web Scraping",
-         "Data Collection",
-         "Python",
-         "Automation"
-       ]
-     },
-     {
-       "name": "Prometheus",
-       "icon": "simple-icons:prometheus",
-       "level": "Intermediate",
-       "keywords": [
-         "Monitoring",
-         "Metrics",
-         "Observability",
-         "DevOps"
-       ]
-     },
-     {
-       "name": "Grafana",
-       "icon": "simple-icons:grafana",
-       "level": "Intermediate",
-       "keywords": [
-         "Data Visualization",
-         "Monitoring",
-         "Dashboards",
-         "Observability"
-       ]
-     },
-     {
-       "name": "Nginx",
-       "icon": "simple-icons:nginx",
-       "level": "Intermediate",
-       "keywords": [
-         "Web Server",
-         "Reverse Proxy",
-         "Load Balancing",
-         "High Availability"
-       ]
-     },
-     {
-       "name": "Kafka",
-       "icon": "simple-icons:apachekafka",
-       "level": "Expert",
-       "keywords": [
-         "Streaming",
-         "Real-time Data",
-         "Event-driven",
-         "Data Pipelines"
-       ]
-     },
-     {
-       "name": "Next.js",
-       "icon": "simple-icons:nextdotjs",
-       "level": "Expert",
-       "keywords": [
-         "React",
-         "Full-stack",
-         "SaaS",
-         "Web"
-       ]
-     },
-     {
-       "name": "Expo",
-       "icon": "simple-icons:expo",
-       "level": "Intermediate",
-       "keywords": [
-         "React Native",
-         "Mobile",
-         "Cross-platform"
-       ]
-     },
-     {
-       "name": "LangGraph",
-       "icon": "simple-icons:langchain",
-       "level": "Expert",
-       "keywords": [
-         "Agentic AI",
-         "Workflows",
-         "LLM Orchestration"
-       ]
-     },
-     {
-       "name": "CrewAI",
-       "icon": "mdi:robot-outline",
-       "level": "Expert",
-       "keywords": [
-         "Multi-agent",
-         "Automation",
-         "LLM Workflows"
-       ]
-     },
-     {
-       "name": "GitHub Actions",
-       "icon": "simple-icons:githubactions",
-       "level": "Expert",
-       "keywords": [
-         "CI/CD",
-         "Automation",
-         "Deployment"
-       ]
-     },
-     {
-       "name": "MLflow",
-       "icon": "simple-icons:mlflow",
-       "level": "Intermediate",
-       "keywords": [
-         "MLOps",
-         "Experiment Tracking",
-         "Model Lifecycle"
-       ]
-     },
-     {
-       "name": "Weaviate",
-       "icon": "mdi:vector-polyline",
-       "level": "Intermediate",
-       "keywords": [
-         "Vector Database",
-         "Semantic Search",
-         "RAG"
-       ]
-     },
-     {
-       "name": "Scikit-learn",
-       "icon": "simple-icons:scikitlearn",
-       "level": "Expert",
-       "keywords": [
-         "Machine Learning",
-         "Classification",
-         "Feature Engineering"
-       ]
-     },
-     {
-       "name": "PyTorch",
-       "icon": "simple-icons:pytorch",
-       "level": "Intermediate",
-       "keywords": [
-         "Deep Learning",
-         "Neural Networks",
-         "ML"
-       ]
-     },
-     {
-       "name": "Django",
-       "icon": "simple-icons:django",
-       "level": "Intermediate",
-       "keywords": [
-         "Web Framework",
-         "Python",
-         "Backend"
-       ]
-     },
-     {
-       "name": "Go",
-       "icon": "simple-icons:go",
-       "level": "Intermediate",
-       "keywords": [
-         "Backend",
-         "Systems",
-         "APIs"
-       ]
-     },
-     {
-       "name": "C++",
-       "icon": "simple-icons:cplusplus",
-       "level": "Intermediate",
-       "keywords": [
-         "Systems",
-         "Performance",
-         "Backend"
-       ]
-     }
-  ],
-  "languages": [
-    {
-      "language": "English",
-      "fluency": "Fluent"
-    },
-    {
-      "language": "Bengali",
-      "fluency": "Native speaker"
-    }
-  ],
-  "interests": [
-    {
-      "name": "Data Science",
-      "keywords": [
-        "Machine Learning",
-        "AI",
-        "Big Data Analytics"
-      ]
-    },
-    {
-      "name": "Technology",
-      "keywords": [
-        "Cloud Computing",
-        "DevOps",
-        "Software Architecture",
-        "Stakeholder Delivery",
-        "Solution Design",
-        "Technical Roadmapping"
-      ]
-    }
-  ],
-  "references": [
-    {
-      "name": "Available upon request",
-      "reference": "Professional references available upon request"
     }
   ],
   "professionalProjects": [
     {
-      "name": "AI Mental Health Assistant Mobile App and Admin Dashboard",
+      "name": "On-Premises RAG and AI Agent Platform",
       "company": "Helixiora",
-      "role": "Solo developer · end-to-end delivery",
-      "description": "Built an AI assistant for mental health support with an iOS and Android app and a Next.js super admin dashboard for the client.",
-      "highlights": [
-        "Designed and implemented the Expo mobile app, FastAPI backend, PostgreSQL database, and AI agent using the OpenAI Agents SDK.",
-        "Built restricted administrative controls and integrated PostHog to track product usage and user engagement.",
-        "Optimized navigation, keyboard handling, and message rendering across iOS and Android; deployed the backend and database with Docker on a VPS."
+      "role": "Designed the architecture and led development across backend, frontend, pipelines and model serving",
+      "tracks": ["ai", "fullstack", "data"],
+      "featured": true,
+      "problem": "A client wanted an AI assistant that answers questions from its Slack, Confluence, Google Drive and documents. Its data could never leave its own environment, so everything, including the AI models, had to run on its own servers.",
+      "built": [
+        "A FastAPI backend and Next.js frontend, with connectors for Slack, Confluence and Google Drive plus document upload",
+        "Dagster pipelines that chunk content, create embeddings locally and keep the search index up to date, reprocessing only what changed",
+        "LangChain agents that answer with source references and say when they can't find enough evidence; users can add their own tools through MCP servers",
+        "Open-source models (Qwen and Gemma) served with vLLM on NVIDIA RTX 6000 GPUs and with llama.cpp, tuned so many users can chat at the same time",
+        "Prometheus and Grafana monitoring, and security through a firewall, an API gateway, an internal DNS resolver and Tailscale"
       ],
-      "outcome": "Delivered the complete mobile assistant and client admin dashboard independently in one month.",
-      "technologies": ["Expo", "React Native", "Next.js", "OpenAI Agents SDK", "FastAPI", "PostgreSQL", "PostHog", "Docker"]
+      "outcome": "The client got a private AI assistant over its own business knowledge, with no data or AI processing leaving its environment.",
+      "stack": ["Python", "FastAPI", "Next.js", "Tailwind CSS", "LangChain", "Dagster", "vLLM", "llama.cpp", "Qwen", "Gemma", "NVIDIA RTX 6000", "MCP", "OAuth", "Prometheus", "Grafana", "Tailscale"],
+      "details": [
+        "Incremental indexing: source versions and content hashes mean only new or changed documents are processed, and embedding-model versions are tracked so incompatible vectors never mix in one index.",
+        "Access isolation: workspace, user and permission metadata is applied as filters at retrieval, so each user only sees content they can access, and disconnecting a source removes it from search.",
+        "Concurrency: load-tested under concurrent use and tuned continuous batching, parallel slots, context limits and GPU memory, with bounded request concurrency in the backend.",
+        "Data stays on-premises: ingested content, embeddings, indexes, chat processing and model inference all run inside the client's environment.",
+        "Recovery: temporary failures are retried with bounded backoff, failed documents are replayed from checkpoints, and the last good searchable version stays live during a failed update."
+      ]
     },
     {
-      "name": "Beweginc Employee Wellbeing and Social Impact Platform",
+      "name": "RAG Evaluation Tool",
       "company": "Helixiora",
-      "role": "Full-stack development",
-      "description": "Developed an employee mobile app and company admin dashboard connecting wellbeing activities and challenges with charitable campaigns.",
-      "highlights": [
-        "Built the Expo employee app and Next.js dashboard on a shared Convex backend with company membership and role checks.",
-        "Implemented activity credits, campaign goals, contribution tracking, and reward rules that preserved historical awards and prevented duplicate completions.",
-        "Shared domain logic and design tokens in a TypeScript monorepo, added English and Dutch support, and coordinated Vercel, Convex, and Expo EAS releases."
+      "role": "Designed and built the evaluation tool and made it a required pull request check in the platform's GitHub Actions CI",
+      "tracks": ["ai", "fullstack", "data"],
+      "featured": true,
+      "problem": "The self-hosted RAG platform changed often, with new chunking, retrieval and prompt changes. A few manual test chats couldn't show whether a change made answers worse.",
+      "built": [
+        "A question set where each case lists the facts a correct answer must include and the documents behind them, plus questions the app should decline and permission checks",
+        "A Python and pytest runner that, in GitHub Actions, starts the real backend and a fresh vector store with Docker Compose and asks each question through the endpoint users call",
+        "Separate scores for retrieval and answers, with an LLM judge grading whether each answer is correct, backed by its sources and properly cited",
+        "A pull request comment comparing the results with the last run on the main branch"
       ],
-      "outcome": "Employees could track personal and team contributions while administrators managed campaigns, rewards, and participation.",
-      "technologies": ["Expo", "React Native", "Next.js", "Convex", "TypeScript", "Turborepo", "Vercel", "Expo EAS"]
-    },
-    {
-      "name": "On Premises RAG and AI Agent Platform",
-      "company": "Helixiora",
-      "role": "Architecture and development leadership",
-      "description": "Designed and led development of an AI platform for chatting with Slack, Confluence, Google Drive, and uploaded documentation using locally hosted models.",
-      "highlights": [
-        "Designed the FastAPI and Next.js application, OAuth source connectors, and LangChain retrieval and agent workflows with source references and permission-aware retrieval.",
-        "Orchestrated incremental document ingestion, local embeddings, and vector indexing with Dagster, retaining ingested content and AI processing on-premises.",
-        "Led llama.cpp model hosting and concurrency tuning, implemented Stripe subscriptions, and enabled user-configurable MCP tool integrations."
-      ],
-      "outcome": "Delivered an extensible agent platform that kept content, indexes, and inference within the client's controlled environment.",
-      "technologies": ["FastAPI", "Next.js", "LangChain", "Dagster", "llama.cpp", "OAuth", "Stripe", "MCP"]
-    },
-    {
-      "name": "IoT Sensor Data Pipeline Optimization",
-      "company": "Helixiora",
-      "role": "Solution design and pipeline implementation",
-      "description": "Moved a growing IoT CSV workload from Azure Functions to Azure Databricks to support fruit and vegetable ripeness-detection ML training.",
-      "highlights": [
-        "Built incremental PySpark ingestion from Azure Blob Storage using Auto Loader and durable checkpoints.",
-        "Implemented Bronze, Silver, and Gold Delta Lake layers for raw records, schema validation, deduplication, and curated training datasets.",
-        "Published datasets to Cosmos DB with deterministic identifiers, idempotent writes, and controlled throughput; tuned Spark partitions and batch sizes."
-      ],
-      "outcome": "Replaced the timeout-prone processing path with a scalable pipeline and traceable, validated datasets for ML training.",
-      "technologies": ["Azure Databricks", "PySpark", "Auto Loader", "Delta Lake", "Azure Blob Storage", "Cosmos DB"]
-    },
-    {
-      "name": "Hospitality Sales and Workforce Dashboard",
-      "company": "Helixiora",
-      "role": "Data integration and BI delivery",
-      "description": "Built a consolidated view of restaurant sales, employee working hours, and performance across hotel and restaurant locations.",
-      "highlights": [
-        "Integrated HR, workforce, and order APIs using scheduled Azure Functions and Cosmos DB, aligning location identifiers across sources.",
-        "Modeled sales and worked-hours facts with shared date and location dimensions in Power BI and built DAX measures for sales, hours, and sales per worked hour.",
-        "Added incremental upserts, source reconciliation, Application Insights monitoring, and refresh coordination to keep reporting accurate and current."
-      ],
-      "outcome": "Enabled the owner to compare locations, inspect employee hours, and make informed staffing and scheduling decisions.",
-      "technologies": ["Azure Functions", "Cosmos DB", "REST APIs", "Power BI", "Power Query", "DAX", "Application Insights"]
+      "outcome": "Drops in answer quality are caught before merging. It is a required check, so no change to chunking, retrieval or prompts reaches the main branch without being tested on the same questions.",
+      "stack": ["Python", "pytest", "GitHub Actions", "Docker Compose", "FastAPI", "Qwen", "Gemma", "LLM-as-a-judge"],
+      "details": [
+        "Failure stages: each failing question is labelled as a retrieval miss, dropped from context, or a generation error, so reviewers know where it broke.",
+        "No leakage: test cases stay with the evaluator and are never indexed or sent to the answering model, so a test can't pass by retrieving its own expected answer.",
+        "Noise-aware verdicts: average scores may move within a tolerance margin of main, but every newly failing case is still listed.",
+        "Cost visibility: the comment shows latency and token usage, so reviewers see when a quality gain costs time or money.",
+        "Skips what can't matter: documentation-only changes pass straight away, while prompt, index, model or dependency changes run the full suite."
+      ]
     },
     {
       "name": "Inappropriate Language Filter with LLM Fine-Tuning",
       "company": "Helixiora",
-      "role": "Model training, evaluation, and implementation",
-      "description": "Fine-tuned a small open-source LLM on client data to classify inappropriate language in context using Unsloth and LoRA adapters.",
-      "highlights": [
-        "Prepared labeled examples and separate training, validation, and held-out test sets, grouping related examples to reduce data leakage.",
-        "Tuned LoRA training settings and evaluated precision, recall, F1, false positives, and false negatives.",
-        "Integrated validated moderation outputs and versioned datasets, model artifacts, and evaluation results for repeatable updates and rollback."
+      "role": "Owned the workflow from data preparation to fine-tuning, evaluation and implementation",
+      "tracks": ["ai", "data", "fullstack"],
+      "featured": true,
+      "metric": { "value": "90% → 98%", "label": "accuracy on a held-out test set" },
+      "problem": "A client needed to detect inappropriate language in text automatically, without paying to run a large, expensive model.",
+      "built": [
+        "Cleaned the client's text and labelled it as acceptable or inappropriate, including tricky cases where context changes the meaning",
+        "Fine-tuned a small open-source LLM, Qwen3.5-0.8B, with Unsloth and LoRA, training a small adapter instead of the whole model",
+        "Kept separate training, validation and test sets, measured precision and recall, and reviewed the mistakes to improve the data",
+        "Connected the model to the client's workflow, returning a clear label and marking unclear outputs for human review"
       ],
-      "outcome": "Reached around 98% overall accuracy with inference below one second and lower inference costs.",
-      "technologies": ["Python", "Unsloth", "LoRA", "Open-source LLM", "Supervised fine-tuning"]
+      "outcome": "Accuracy on unseen test data rose from 90% (the model before fine-tuning) to 98%, with inference under one second and lower running cost because the model is small.",
+      "stack": ["Python", "Unsloth", "LoRA", "Qwen3.5-0.8B", "Supervised fine-tuning"],
+      "details": [
+        "Leakage control: duplicate and closely related examples were grouped before splitting, and precision, recall and F1 were measured on the held-out set.",
+        "Reproducible training: the dataset, label definitions, base model, tokenizer, adapter configuration and training settings are versioned, with evaluation results saved for each adapter.",
+        "Consistent inference: each adapter loads with its matching base model and tokenizer and the same input template used in training.",
+        "Safe updates: the evaluation set is re-run before an adapter is replaced, and the previous model is kept for rollback."
+      ]
+    },
+    {
+      "name": "AI Mental-Health App and Admin Dashboard",
+      "company": "Helixiora",
+      "role": "Led development, from design to deployment, in one month",
+      "tracks": ["fullstack", "ai"],
+      "featured": true,
+      "metric": { "value": "1 month", "label": "from design to deployment" },
+      "problem": "A client wanted an AI mental-health support app for iOS and Android, with a dashboard to manage it.",
+      "built": [
+        "An Expo (React Native) app, so one codebase runs on iOS and Android, covering sign-up, login, the AI chat and chat history",
+        "An AI assistant built with the OpenAI Agents SDK behind a FastAPI backend and PostgreSQL database, so no API keys sit inside the app",
+        "A Next.js admin dashboard for managing users, settings and usage, open only to authorised admins",
+        "Stripe subscription billing and PostHog analytics, with the backend deployed with Docker on a VPS"
+      ],
+      "outcome": "Delivered in one month. I still maintain the app and fix production issues.",
+      "stack": ["Expo", "React Native", "Next.js", "OpenAI Agents SDK", "FastAPI", "PostgreSQL", "Stripe", "PostHog", "Docker"],
+      "details": [
+        "Reliable chat: stable conversation and message IDs keep history in order and prevent duplicates on retries, and the user's message is kept when an AI request fails.",
+        "Platform polish: safe-area spacing, navigation and keyboard handling are adapted for each platform, so the chat input stays visible while typing.",
+        "Access control: separate user and super-admin permissions, backend checks on conversation records and admin operations, and API credentials kept out of the mobile bundle.",
+        "Private logs: failed API and AI requests are logged with request IDs, without sensitive conversation content in routine logs."
+      ]
+    },
+    {
+      "name": "IoT Sensor Data Pipeline Optimization",
+      "company": "Helixiora",
+      "role": "Proposed the Databricks approach and implemented the pipeline",
+      "tracks": ["data", "ai", "fullstack"],
+      "featured": true,
+      "metric": { "value": "Tens of GBs", "label": "of sensor data a day" },
+      "problem": "An agritech client uses IoT sensors to detect how ripe fruit and vegetables are. The sensors produce tens of GBs of data a day as CSV files, and the client's Azure Functions pipeline started timing out as the data grew.",
+      "built": [
+        "Proposed moving the processing to Azure Databricks, then built the new pipeline",
+        "Auto Loader picks up new CSV files from Azure Blob Storage as they arrive",
+        "PySpark processing in three Delta Lake layers: raw (bronze), cleaned and checked (silver), and ready for training (gold)",
+        "Writes the final data to Cosmos DB for the client's ML training, without creating duplicates when a run is repeated",
+        "Infrastructure set up with Terraform and deployed through GitHub Actions"
+      ],
+      "outcome": "Replaced the pipeline that kept timing out with one that handles tens of GBs a day, and gave the client's ripeness model clean training data that traces back to the original files.",
+      "stack": ["Azure Databricks", "Python", "PySpark", "Auto Loader", "Delta Lake", "Databricks jobs", "Azure Blob Storage", "Azure Cosmos DB", "Terraform", "GitHub Actions"],
+      "details": [
+        "Performance tuning: tuned Spark partitions and batch sizes, selected only the columns each step needs, compacted small Delta files and processed new data incrementally instead of re-transforming the full history, with Databricks jobs coordinating each stage.",
+        "Data quality: checks required fields, parse failures, duplicate keys and record counts across layers. Malformed records are quarantined with their raw data, and explicit schema handling catches unexpected CSV columns or type changes.",
+        "Idempotent publishing: the Cosmos DB Spark connector writes with deterministic document IDs and stable partition keys, with write concurrency and throughput controlled to fit the database's capacity.",
+        "Recovery: ingestion resumes from checkpoints in durable storage, failed transformations replay from the bronze layer, and partial exports rerun with the same record IDs.",
+        "Traceability: each output dataset records its input batches, transformation version and Delta table versions, and is marked complete only after writes and validation succeed."
+      ]
+    },
+    {
+      "name": "Hospitality Sales and Workforce Dashboard",
+      "company": "Helixiora",
+      "role": "Designed the integration, built the pipelines and modelled the reports",
+      "tracks": ["data", "ai", "fullstack"],
+      "featured": true,
+      "metric": { "value": "20", "label": "locations in one view" },
+      "problem": "A hospitality group running hotels and restaurants across 20 locations wanted one view of restaurant sales and staff working hours. The data sat in separate HR, workforce and ordering systems.",
+      "built": [
+        "Scheduled Azure Functions that pull sales, order, employee and working-hours data from each system's API into Cosmos DB, mapping each source's location IDs to one business location",
+        "A Power BI model with sales and hours tables sharing date, location and employee tables, and DAX measures such as sales per worked hour",
+        "Azure resources set up with Terraform and deployed through GitHub Actions, with Application Insights alerts on failed or late data loads"
+      ],
+      "outcome": "The owner could see sales and staffing for all 20 locations in one place, and drill into individual restaurants and employees for staffing, scheduling and performance decisions.",
+      "stack": ["Azure Functions", "Azure Cosmos DB", "REST APIs", "Power BI", "Power Query", "DAX", "Application Insights", "Terraform", "GitHub Actions"],
+      "details": [
+        "Technology choice: chose Azure Functions and Cosmos DB to suit the modest data volume, and did the analytical modelling directly in Power BI.",
+        "Incremental, idempotent ingestion: tracks the last successful extraction per source and re-fetches bounded date windows to catch corrections and late records. Deterministic Cosmos DB document IDs with upserts mean reruns never duplicate data.",
+        "Data validation: checks IDs, record counts, location mappings and duplicates, treats breaks and overnight shifts consistently, and reconciles location totals and employee hours against the source reports.",
+        "Power BI model: Power Query flattens the source records, and separate sales and worked-hours fact tables share date and location dimensions, so a restaurant or date filter affects the right figures without joining sales to shifts.",
+        "Monitoring and refresh: Application Insights alerts on failed ingestion and stale data, and the dashboard shows the latest successful refresh time."
+      ]
     },
     {
       "name": "BI and Analytics Platform",
       "company": "Vaultoro",
-      "role": "End-to-end project ownership",
-      "description": "Created a centralized warehouse and BI platform so owners and board members could review business performance without requesting database reports from developers.",
-      "highlights": [
-        "Designed a BigQuery warehouse using Kimball star schemas and ingested application and financial data from MongoDB and PostgreSQL with Python.",
-        "Orchestrated pipelines with Apache Airflow on GCP and built Google Data Studio dashboards for profit margins, customers, and business performance.",
-        "Implemented incremental, idempotent loading with staging, deduplication, financial reconciliation, checkpoint transactions, and recoverable batches."
+      "role": "Owned design and delivery of the warehouse, pipelines, orchestration and dashboards",
+      "tracks": ["data", "ai", "fullstack"],
+      "featured": true,
+      "metric": { "value": "~10M", "label": "financial rows processed a day" },
+      "problem": "Vaultoro had no data warehouse. Reporting was done by hand in Excel, and whenever the owners or the board needed numbers, a developer had to query the production databases.",
+      "built": [
+        "A BigQuery warehouse designed as a Kimball star schema",
+        "Python pipelines that pull app data from MongoDB, ledger and cryptocurrency data from PostgreSQL, and finance figures entered through an internal dashboard",
+        "Apache Airflow scheduling on GCP: each run loads only new data and checks totals against the ledger before saving, so a failed run can be safely re-run",
+        "Read replicas, indexes and query tuning on MongoDB and PostgreSQL, and Google Data Studio dashboards on top of the warehouse"
       ],
-      "outcome": "Gave business stakeholders direct access to consolidated financial and customer reporting, reducing dependence on developer-prepared reports.",
-      "technologies": ["BigQuery", "Python", "Apache Airflow", "GCP", "MongoDB", "PostgreSQL", "Google Data Studio"]
+      "outcome": "Around 10 million financial rows a day flow into one warehouse. Dashboards replaced manual Excel reporting, and the owners and board could check the numbers themselves instead of asking developers.",
+      "stack": ["BigQuery", "Python", "SQL", "Apache Airflow", "GCP", "MongoDB", "PostgreSQL", "Google Data Studio", "Kimball modelling"],
+      "details": [
+        "Incremental loading: a checkpoint per source and fixed extraction windows with a short overlap catch delayed records, and only new records are added.",
+        "Duplicate handling: staging tables are deduplicated by source system, table and record ID, followed by an insert-only MERGE into the warehouse.",
+        "Safe replays: the final merge and the checkpoint update commit together in a BigQuery transaction after validation, and roll back on failure.",
+        "Reconciliation: staged financial totals are checked by currency and reporting period against the source ledger before committing; a failed check stops downstream processing.",
+        "Monitoring: Airflow task monitoring, failure notifications and freshness checks that flag overdue warehouse updates."
+      ]
     },
     {
       "name": "Fraud and Money Laundering Detection",
       "company": "Vaultoro",
-      "role": "Technical design and implementation",
-      "description": "Built daily monitoring of suspicious financial activity with explainable detection rules and a dashboard for investigation.",
-      "highlights": [
-        "Analyzed historical transactions and worked with a financial expert to define rules, thresholds, and review priorities.",
-        "Implemented a configurable Python rule engine and an investigation dashboard showing supporting transactions, triggered rules, and review statuses.",
-        "Deployed with Docker on GCP and added deterministic alert keys, incremental checks, validation, monitoring, and replayable evaluation windows."
+      "role": "Owned technical design and implementation; a financial expert defined the indicators with me",
+      "tracks": ["data", "ai", "fullstack"],
+      "featured": true,
+      "metric": { "value": "2×", "label": "fraud cases caught, year on year" },
+      "problem": "Vaultoro needed a better way to spot fraud, scams and money laundering in its app. Until then, investigations started from suspicion.",
+      "built": [
+        "Analysed each user's full transaction history to understand normal and unusual behaviour",
+        "Turned the expert's knowledge into clear rules: unusual volumes and amounts, money moving in and out of an account quickly, payments split into smaller amounts, and sudden changes from a user's usual behaviour",
+        "A configurable rule engine in Python with versioned rules, so every alert traces to the rule that raised it",
+        "Tested the rules on historical data and tuned them with the expert to cut false alarms, then deployed with Docker on GCP"
       ],
-      "outcome": "Made suspicious patterns and supporting evidence visible in one dashboard so reviewers could prioritize and investigate potential financial crime.",
-      "technologies": ["Python", "Docker", "GCP", "Rule-based detection", "Transaction analysis", "Monitoring dashboards"]
+      "outcome": "The team caught twice as many fraud cases as the year before, because reviewers started from flagged users and the evidence behind each flag instead of from suspicion.",
+      "stack": ["Python", "Docker", "GCP", "Rule-based detection", "Dashboards"],
+      "details": [
+        "Daily checks: every user's new transactions are evaluated with the rolling history each rule needs, using overlapping windows to catch delayed records.",
+        "Investigation dashboard: flagged customers, triggered rules, supporting transactions and review priority, with statuses to investigate, dismiss or escalate.",
+        "Stable alerts: each alert has a deterministic key from customer, rule version and evaluation window, so a rerun updates the alert and keeps its review status.",
+        "Traceability: the evidence, rule version and processing run are stored with each finding."
+      ]
+    },
+    {
+      "name": "Beweginc Employee Wellbeing Platform",
+      "company": "Helixiora",
+      "role": "Led development of the mobile app, admin dashboard and backend",
+      "tracks": ["fullstack", "ai", "data"],
+      "featured": false,
+      "problem": "Beweginc is an employee wellbeing and social-impact platform: employees complete activities and challenges that count towards charity campaigns run by their company.",
+      "built": [
+        "An Expo app for iOS and Android and a Next.js admin dashboard on a Convex backend, in a TypeScript monorepo in English and Dutch",
+        "Releases through GitHub Actions to Vercel, Convex and Expo EAS, with Sentry for error monitoring"
+      ],
+      "outcome": "Live in production with active users. After handover, I still maintain it and fix production issues.",
+      "stack": ["TypeScript", "Expo", "React Native", "Next.js", "Convex", "Turborepo", "GitHub Actions", "Vercel", "Expo EAS", "Sentry"]
     },
     {
       "name": "Investment App Backend and BI",
       "company": "Vaultoro",
-      "role": "Backend architecture, database design, and BI ownership",
-      "description": "Owned the shared backend and MongoDB data model for a mobile and web investment app, with a reporting system ready before launch.",
-      "highlights": [
-        "Built FastAPI endpoints for investments, transaction history, and status tracking with Pydantic validation and customer-scoped access.",
-        "Designed financial records with decimal precision, guarded status transitions, audit history, and idempotent investment requests.",
-        "Built incremental MongoDB-to-BigQuery pipelines and Google Data Studio dashboards, validating investment totals and transaction outcomes before launch."
+      "role": "Owned backend architecture, MongoDB design and BI in a 4-person team; the other developers built the mobile and web frontends",
+      "tracks": ["fullstack", "ai", "data"],
+      "featured": false,
+      "metric": { "value": "$2M+", "label": "in monthly deposits" },
+      "problem": "Vaultoro built an investment app for mobile and web with a team of four, and needed a backend both apps could share.",
+      "built": [
+        "The FastAPI backend and the MongoDB data model, designed with reporting in mind, with idempotency keys and transactions keeping money movements safe",
+        "A MongoDB-to-BigQuery pipeline and Google Data Studio dashboards, live before launch"
       ],
-      "outcome": "The team delivered the app in three months, and customers invested over $2 million through the platform.",
-      "technologies": ["Python", "FastAPI", "Pydantic", "MongoDB", "BigQuery", "Google Data Studio"]
+      "outcome": "Shipped by a four-person team in three months, and processing $2M+ in monthly deposits by March 2024.",
+      "stack": ["Python", "FastAPI", "Pydantic", "MongoDB", "BigQuery", "Google Data Studio"]
+    },
+    {
+      "name": "RAG Chatbots and AI Agents for Clients",
+      "company": "Helixiora",
+      "role": "Built each chatbot, from data connectors and retrieval to the agent and its deployment, and maintain them",
+      "tracks": ["ai", "fullstack"],
+      "featured": false,
+      "metric": { "value": "3", "label": "chatbots in use by clients" },
+      "problem": "Clients in different sectors wanted their teams to get answers from their own documents and to automate routine steps.",
+      "built": [
+        "Picked the stack for each client: the OpenAI Agents SDK with Pinecone, or LangChain with pgvector inside the client's PostgreSQL, traced in LangSmith",
+        "Python connectors that keep Slack and Google Drive content indexed; one chatbot is deployed on AWS"
+      ],
+      "outcome": "Three chatbots are in use by clients in different sectors, and I still maintain them.",
+      "stack": ["Python", "OpenAI Agents SDK", "Pinecone", "LangChain", "LangSmith", "PostgreSQL", "pgvector", "AWS"]
+    },
+    {
+      "name": "Sanctions List Screening",
+      "company": "Vaultoro",
+      "role": "Built the Scrapy pipeline that collects the sanctions lists and loads them into the database used to screen signups",
+      "tracks": ["data", "fullstack", "ai"],
+      "featured": false,
+      "metric": { "value": "3", "label": "sanctions lists: US, UK and UN" },
+      "problem": "As a financial platform, Vaultoro needed to check every person signing up against the official US, UK and UN sanctions lists.",
+      "built": [
+        "One Scrapy pipeline that fetches the three lists from the official websites, parses their XML into one format and loads it into the screening database"
+      ],
+      "outcome": "Every person signing up is screened automatically, and anyone on a sanctions list is flagged.",
+      "stack": ["Python", "Scrapy", "XML"]
+    },
+    {
+      "name": "High-Value Client Prediction",
+      "company": "Vaultoro",
+      "role": "Built the model and the data behind it",
+      "tracks": ["data", "ai"],
+      "featured": false,
+      "problem": "Vaultoro wanted to spot likely high-value customers soon after they signed up, so it could give them a more personal service from the start.",
+      "built": [
+        "A Random Forest classifier in Python (pandas, scikit-learn), trained on signup profiles and existing customers' spending and run on new signups"
+      ],
+      "outcome": "Flagged customers were given a dedicated customer service line.",
+      "stack": ["Python", "pandas", "scikit-learn", "Random Forest"]
+    },
+    {
+      "name": "Platform Containerisation, CI and Logging",
+      "company": "Vaultoro",
+      "role": "Wrote the Dockerfiles and managed CI in Cloud Build for the platform's services",
+      "tracks": ["data", "ai", "fullstack"],
+      "featured": false,
+      "problem": "Vaultoro's backend and frontend services ran in Docker containers on Kubernetes in GCP, and needed one way to build, deploy and monitor them.",
+      "built": [
+        "Dockerfiles for the backend and frontend services, and the Cloud Build pipelines that build them and deploy them to Kubernetes",
+        "Central backend logs in Elasticsearch and Kibana, and Sentry to track errors"
+      ],
+      "outcome": "The trading platform and investment app had a repeatable build and deployment process, and issues could be investigated from one place.",
+      "stack": ["Docker", "Kubernetes", "GCP", "Cloud Build", "Elasticsearch", "Kibana", "Sentry"]
     }
   ],
   "projects": [
+    {
+      "name": "Poke-RL: Pokémon Battle AI",
+      "isActive": true,
+      "description": "An offline reinforcement learning bot for Pokémon Champions singles battles. It plays complete battles: team preview, lead selection, moves, switches and Mega Evolution. It learns from demonstrations first, then improves with PPO in thousands of simulated battles.",
+      "highlights": [
+        "🧠 Combined imitation pretraining with masked PPO: game knowledge becomes pretrained embeddings, behaviour cloning learns an initial policy, and battles refine it",
+        "🤖 Designed a 630K-parameter transformer policy with value and opponent-prediction heads, plus a training-only critic that sees both teams",
+        "⚡ Built a parallel trainer that feeds a GPU learner from 16 CPU battle workers, training against scripted play styles and frozen snapshots of itself",
+        "🏆 Reached Master rank with a 1680 Elo rating and a 60% win rate",
+        "🥇 The frozen 2M-decision policy won 255 of 256 test games against the original search-based bot on that bot's own team",
+        "📊 Evaluates with paired seeds, held-out team splits, Wilson confidence bounds and hash-verified checkpoints",
+        "🎮 Includes a local Pokémon Showdown server so you can challenge the bot in your browser",
+        "🛠️ Python, PyTorch, Gymnasium and the Pokémon Showdown simulator"
+      ],
+      "url": "https://github.com/MSalman5230/Poke-RL",
+      "github": "https://github.com/MSalman5230/Poke-RL"
+    },
     {
       "name": "FM SaveLens 27",
       "isActive": true,
@@ -820,125 +448,152 @@
       ],
       "url": "https://play.google.com/apps/testing/com.msalman5230.adwam",
       "github": "https://github.com/MSalman5230/adwam"
-    },
-    {
-      "name": "Poke-RL: Pokémon Battle AI",
-      "isActive": true,
-      "description": "An offline reinforcement learning bot for Pokémon Champions singles battles. It plays complete battles: team preview, lead selection, moves, switches and Mega Evolution. It learns from demonstrations first, then improves with PPO in thousands of simulated battles.",
-      "highlights": [
-        "🧠 Combined imitation pretraining with masked PPO: game knowledge becomes pretrained embeddings, behaviour cloning learns an initial policy, and battles refine it",
-        "🤖 Designed a 630K-parameter transformer policy with value and opponent-prediction heads, plus a training-only critic that sees both teams",
-        "⚡ Built a parallel trainer that feeds a GPU learner from 16 CPU battle workers, training against scripted play styles and frozen snapshots of itself",
-        "🏆 Reached Master rank with a 1680 Elo rating and a 60% win rate",
-        "🥇 The frozen 2M-decision policy won 255 of 256 test games against the original search-based bot on that bot's own team",
-        "📊 Evaluates with paired seeds, held-out team splits, Wilson confidence bounds and hash-verified checkpoints",
-        "🎮 Includes a local Pokémon Showdown server so you can challenge the bot in your browser",
-        "🛠️ Python, PyTorch, Gymnasium and the Pokémon Showdown simulator"
-      ],
-      "url": "https://github.com/MSalman5230/Poke-RL",
-      "github": "https://github.com/MSalman5230/Poke-RL"
-    },
+    }
+  ],
+  "moreProjects": [
     {
       "name": "Homelab Docker Compose Stack",
-      "isActive": true,
-      "description": "A comprehensive collection of production-ready Docker Compose stacks for self-hosted services, including monitoring, databases, home automation, and infrastructure management tools for personal homelab environment.",
-      "highlights": [
-        "🐳 Designed and deployed 15+ production-ready Docker Compose stacks for self-hosted services",
-        "📊 Implemented comprehensive monitoring stack with Prometheus, Grafana, cAdvisor, and Node Exporter for infrastructure visibility",
-        "🔍 Built Elasticsearch stack for log aggregation and search capabilities with Kibana visualization",
-        "🏠 Integrated Home Assistant for smart home automation and IoT device management",
-        "💾 Configured MySQL and database services with optimized Docker configurations for data persistence",
-        "🚀 Deployed Portainer for container management and orchestration with streamlined deployment workflows",
-        "⚡ Implemented performance testing tools (LibreSpeed, OpenSpeedTest) for network and system benchmarking"
-      ],
-      "url": "https://github.com/MSalman5230/My-Docker-Compose-Stack",
-      "github": "https://github.com/MSalman5230/My-Docker-Compose-Stack"
-    },
-    {
-      "name": "Anime Filler Tagger",
-      "isActive": true,
-      "description": "A Python automation script that automatically tags anime episodes as filler or canon by scraping animefillerlist.com and intelligently renaming files with metadata for better organization and viewing experience.",
-      "highlights": [
-        "🔍 Built automated web scraper to extract episode metadata from animefillerlist.com for accurate filler/canon classification",
-        "📁 Implemented intelligent file renaming system that preserves quality tags while adding filler/canon metadata",
-        "⚙️ Developed configurable system supporting multiple anime series with customizable quality tags and file paths",
-        "🎯 Created smart episode detection algorithm to handle various filename formats and episode numbering schemes",
-        "📊 Automated metadata integration that enhances media library organization and viewing experience",
-        "🚀 Streamlined workflow for anime enthusiasts to efficiently manage large episode collections"
-      ],
-      "url": "https://github.com/MSalman5230/Anime_Filler_Tagger",
-      "github": "https://github.com/MSalman5230/Anime_Filler_Tagger"
-    },
-    {
-      "name": "Game Hand Gesture Detection",
-      "isActive": true,
-      "description": "A computer vision-based hand gesture recognition system using TensorFlow and OpenCV for real-time gaming control, enabling hands-free game interaction through custom-trained machine learning models.",
-      "highlights": [
-        "🤖 Built custom hand gesture detection model using TensorFlow transfer learning with SSD MobileNet V2 FPNLite architecture",
-        "📸 Developed automated image collection pipeline for custom hand gesture dataset creation and labeling",
-        "🎯 Implemented real-time hand gesture recognition from video feed for gaming applications",
-        "🎮 Created practical gaming integration demonstrated with Chrome Dino game control",
-        "🔬 Applied transfer learning techniques to optimize model performance for specific gesture recognition tasks",
-        "📊 Structured project workflow with Jupyter notebooks for data collection, training, and detection phases"
-      ],
-      "url": "https://github.com/MSalman5230/Game_Hand_Gesture",
-      "github": "https://github.com/MSalman5230/Game_Hand_Gesture"
+      "summary": "15+ Docker Compose stacks for self-hosted services: monitoring, logging, databases and home automation.",
+      "url": "https://github.com/MSalman5230/My-Docker-Compose-Stack"
     },
     {
       "name": "Nvidia DLSS DLL Updater",
-      "isActive": true,
-      "description": "A Python-based automation tool that downloads and applies the latest Nvidia DLSS and DLSS Frame Generation DLLs to local games, ensuring optimal gaming performance and visual quality.",
-      "highlights": [
-        "🔧 Built automated DLL management system for Nvidia DLSS and Frame Generation updates",
-        "🌐 Integrated with TechPowerUp.com API for real-time DLL version monitoring and downloads",
-        "📁 Implemented intelligent file discovery to locate DLSS DLLs across multiple game directories",
-        "💾 Created automated backup system with timestamped naming for safe DLL rollback",
-        "⚙️ Developed configurable system supporting multiple game library paths and server locations",
-        "🚀 Packaged as executable with PyInstaller for easy distribution and deployment",
-        "⭐ Achieved 10+ stars on GitHub demonstrating community recognition and utility"
-      ],
-      "url": "https://github.com/MSalman5230/Nvidia_DLSS_DLL_Updater",
-      "github": "https://github.com/MSalman5230/Nvidia_DLSS_DLL_Updater"
+      "summary": "Python tool that downloads and applies the latest DLSS and Frame Generation DLLs to local games.",
+      "url": "https://github.com/MSalman5230/Nvidia_DLSS_DLL_Updater"
+    },
+    {
+      "name": "Anime Filler Tagger",
+      "summary": "Python script that tags anime episodes as filler or canon by scraping animefillerlist.com.",
+      "url": "https://github.com/MSalman5230/Anime_Filler_Tagger"
+    },
+    {
+      "name": "Game Hand Gesture Detection",
+      "summary": "TensorFlow and OpenCV hand-gesture model that controls a game from a live video feed.",
+      "url": "https://github.com/MSalman5230/Game_Hand_Gesture"
     },
     {
       "name": "Gameloot Stock Alert Bot",
-      "isActive": true,
-      "description": "A Python-based web scraping application that monitors Gameloot.in for PC component stock changes and sends real-time Telegram notifications when products become available or go out of stock.",
-      "highlights": [
-        "🕷️ Built automated web scraper using BeautifulSoup and Python for real-time PC component monitoring",
-        "📊 Implemented MongoDB integration for persistent storage and smart deduplication of products",
-        "🤖 Developed Telegram bot integration for instant stock change notifications",
-        "🔍 Implemented change detection algorithms to identify new products, restocked items, and sold-out products",
-        "📝 Comprehensive logging system with configurable levels for monitoring and debugging",
-        "🚀 Automated deployment with error handling and retry mechanisms for robust operation"
-      ],
-      "url": "https://github.com/MSalman5230/Gameloot-scrape-alert",
-      "github": "https://github.com/MSalman5230/Gameloot-scrape-alert"
+      "summary": "Scraper that sends Telegram alerts when PC components come into or go out of stock.",
+      "url": "https://github.com/MSalman5230/Gameloot-scrape-alert"
     },
     {
-      "name": "ETA Prediction for Container Ports using Machine Learning",
-      "isActive": false,
-      "description": "MSc project at University of Liverpool predicting ship delays with 80% accuracy using machine learning techniques.",
-      "highlights": [
-        "🎯 Predicted ship delays 10+ days in advance with 80% accuracy",
-        "🔧 Cleaned and engineered features using Pandas, NumPy, and Pearson correlation",
-        "🤖 Evaluated multiple ML models (SVM, DT, RF, NN) and selected Random Forest",
-        "🚀 Deployed the model with FastAPI for real-time predictions"
-      ],
-      "url": "",
-      "github": ""
+      "name": "Diabetes Prediction (XGBoost)",
+      "summary": "XGBoost model tuned with Optuna and MLflow, served with Streamlit.",
+      "url": "https://github.com/MSalman5230/Diabetes-Prediction"
     },
     {
-      "name": "Diabetes Prediction using XGBoost",
-      "isActive": true,
-      "description": "Personal project for self-learning diabetes prediction using machine learning techniques.",
-      "highlights": [
-        "📊 Exploratory Data Analysis (EDA) with Seaborn and UMAP visualization",
-        "⚙️ Tuned XGBoost hyperparameters with Optuna and ML-Flow",
-        "🌐 Deployed using Streamlit framework"
-      ],
-      "url": "https://github.com/MSalman5230/Diabetes-Prediction",
-      "github": "https://github.com/MSalman5230/Diabetes-Prediction"
+      "name": "ETA Prediction for Container Ports",
+      "summary": "MSc project at the University of Liverpool predicting ship delays with machine learning.",
+      "url": ""
     }
+  ],
+  "skills": [
+    {
+      "name": "AI & LLMs",
+      "items": [
+        { "name": "OpenAI Agents SDK", "icon": "simple-icons:openai" },
+        { "name": "LangChain", "icon": "simple-icons:langchain" },
+        { "name": "LangSmith" },
+        { "name": "Model Context Protocol (MCP)" },
+        { "name": "Pinecone" },
+        { "name": "pgvector" },
+        { "name": "vLLM" },
+        { "name": "llama.cpp" },
+        { "name": "Qwen" },
+        { "name": "Gemma" },
+        { "name": "Unsloth" },
+        { "name": "LoRA fine-tuning" },
+        { "name": "RAG evaluation (LLM-as-a-judge)" },
+        { "name": "PyTorch", "icon": "simple-icons:pytorch" },
+        { "name": "scikit-learn", "icon": "simple-icons:scikitlearn" },
+        { "name": "MLflow", "icon": "simple-icons:mlflow" },
+        { "name": "Coding agents (Claude Code, Codex)" }
+      ]
+    },
+    {
+      "name": "Data Engineering",
+      "items": [
+        { "name": "Python", "icon": "simple-icons:python" },
+        { "name": "SQL" },
+        { "name": "Databricks", "icon": "simple-icons:databricks" },
+        { "name": "PySpark", "icon": "simple-icons:apachespark" },
+        { "name": "Delta Lake", "icon": "simple-icons:delta" },
+        { "name": "Apache Airflow", "icon": "simple-icons:apacheairflow" },
+        { "name": "Dagster" },
+        { "name": "BigQuery", "icon": "simple-icons:googlebigquery" },
+        { "name": "Kimball modelling" },
+        { "name": "Power BI", "icon": "simple-icons:powerbi" },
+        { "name": "DAX" },
+        { "name": "Google Data Studio" },
+        { "name": "Tableau", "icon": "simple-icons:tableau" },
+        { "name": "pandas", "icon": "simple-icons:pandas" },
+        { "name": "Scrapy", "icon": "simple-icons:scrapy" }
+      ]
+    },
+    {
+      "name": "Backend & Apps",
+      "items": [
+        { "name": "FastAPI", "icon": "simple-icons:fastapi" },
+        { "name": "Pydantic", "icon": "simple-icons:pydantic" },
+        { "name": "PostgreSQL", "icon": "simple-icons:postgresql" },
+        { "name": "MongoDB", "icon": "simple-icons:mongodb" },
+        { "name": "Azure Cosmos DB" },
+        { "name": "MySQL", "icon": "simple-icons:mysql" },
+        { "name": "TypeScript", "icon": "simple-icons:typescript" },
+        { "name": "Next.js", "icon": "simple-icons:nextdotjs" },
+        { "name": "React", "icon": "simple-icons:react" },
+        { "name": "React Native", "icon": "simple-icons:react" },
+        { "name": "Expo", "icon": "simple-icons:expo" },
+        { "name": "Convex" },
+        { "name": "Supabase", "icon": "simple-icons:supabase" },
+        { "name": "Stripe", "icon": "simple-icons:stripe" },
+        { "name": "Tailwind CSS", "icon": "simple-icons:tailwindcss" },
+        { "name": "Rust", "icon": "simple-icons:rust" }
+      ]
+    },
+    {
+      "name": "Cloud & DevOps",
+      "items": [
+        { "name": "Azure", "icon": "simple-icons:microsoftazure" },
+        { "name": "AWS", "icon": "simple-icons:amazonwebservices" },
+        { "name": "GCP", "icon": "simple-icons:googlecloud" },
+        { "name": "Docker", "icon": "simple-icons:docker" },
+        { "name": "Kubernetes", "icon": "simple-icons:kubernetes" },
+        { "name": "Terraform", "icon": "simple-icons:terraform" },
+        { "name": "GitHub Actions", "icon": "simple-icons:githubactions" },
+        { "name": "Cloud Build" },
+        { "name": "Vercel", "icon": "simple-icons:vercel" },
+        { "name": "Prometheus", "icon": "simple-icons:prometheus" },
+        { "name": "Grafana", "icon": "simple-icons:grafana" },
+        { "name": "Sentry", "icon": "simple-icons:sentry" },
+        { "name": "PostHog", "icon": "simple-icons:posthog" },
+        { "name": "Elasticsearch & Kibana", "icon": "simple-icons:elasticsearch" },
+        { "name": "Tailscale", "icon": "simple-icons:tailscale" }
+      ]
+    }
+  ],
+  "education": [
+    {
+      "institution": "University of Liverpool",
+      "location": "Liverpool, United Kingdom",
+      "area": "MSc Business Analytics and Big Data",
+      "result": "Distinction",
+      "note": "Dissertation: the impact of COVID-19 on container shipping.",
+      "startDate": "2020-11-01",
+      "endDate": "2022-02-01"
+    },
+    {
+      "institution": "Asian Institute of Management and Technology",
+      "location": "Guwahati, India",
+      "area": "Bachelor of Business Administration",
+      "result": "First Class",
+      "startDate": "2016-08-01",
+      "endDate": "2019-06-01"
+    }
+  ],
+  "certificates": [
+    { "name": "Microsoft Certified: Azure AI Fundamentals (AI-900)", "issuer": "Microsoft" },
+    { "name": "IBM Data Science Professional Certificate", "issuer": "IBM" },
+    { "name": "Microsoft Certified: Azure Fundamentals (AZ-900)", "issuer": "Microsoft" }
   ]
 }

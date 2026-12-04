@@ -1,98 +1,65 @@
 ---
-import Section from '../Section.astro'
-import { work } from '@cv'
-import { Icon } from 'astro-icon/components'
+import Section from "../Section.astro";
+import { Icon } from "astro-icon/components";
+import { professionalProjects, work } from "@cv";
+
+// "2024-04-01" -> "04/2024", matching the dates on the PDF CV.
+const monthYear = (date: string) => `${date.slice(5, 7)}/${date.slice(0, 4)}`;
+
+const companiesWithProjects = new Set(professionalProjects.map(({ company }) => company));
 ---
 
-<Section className={Astro.props.className} title="Experience">
-  <ul class="flex flex-col">
-    {work.map(({ name, startDate, endDate, position, summary, responsibilities, url, skills, location, location_type }) => {
-      const startYear = new Date(startDate).getFullYear()
-      const endYear = endDate != null ? new Date(endDate).getFullYear() : "Present"
-
-      return (
-        <li class="relative print:py-2">
-          <div class="group relative grid pb-1 print:pb-0 transition-all print:grid-cols-1 print:gap-1 sm:grid-cols-12 sm:gap-8 md:gap-6 lg:hover:!opacity-100">
-            <header class="relative mt-1 text-xs font-semibold sm:col-span-2">
-              <time datetime={startDate} data-title={startDate}>{startYear}</time> - <time datetime={endDate} data-title={endDate}>{endYear}</time>
-            </header>
-            <div class="relative flex flex-col pb-6 print:pb-0 before:-ml-6 sm:col-span-10 before:w-px print:before:hidden before:absolute before:bg-skin-muted before:h-full before:mt-2">
-            <div class="absolute w-2 h-2 bg-skin-muted rounded-full mt-2 -translate-x-[1.71rem] ring print:hidden ring-skin-fill"></div>
-              <h3>
-                <div class="inline-flex items-center text-lg print:text-base leading-tight group/link focus-visible:text-amber-500" aria-label="{position} - {company}">
-                  <span>{position} <span>@</span>
-                  {url ? (
-                    <a class="text-skin-hue" href={url} title={`Ver ${name}`} target="_blank">{name}</a>
-                  ) : (
-                    <span>{name}</span>
-                  )}
-                  {url &&
-                    <span class="inline-block text-skin-hue print:[&>svg]:hidden">
-                      <Icon name="ri:arrow-up-line" class="inline-block w-4 h-4 ml-1 transition-transform translate-y-px shrink-0 group-hover/link:-translate-y-1 group-hover/link:translate-x-1 group-focus-visible/link:-translate-y-1 group-focus-visible/link:translate-x-1 motion-reduce:transition-none rotate-45" aria-hidden="true">
-                      </Icon>
-                    </span>
-                  }
-                  </span>
-                </div>
-              </h3>
-              {(location || location_type) && (
-                <div class="text-xs text-skin-muted">
-                  {location} {location && location_type && '-'} {location_type}
-                </div>
-              )}
-              <div class="mt-4 print:gap-0 flex flex-col gap-4 print:text-xs text-sm">
-                {summary && (
-                  <div class="flex flex-col gap-1">
-                    <h4>Summary:</h4>
-                    <ul class="text-skin-muted [&>li]:ml-4 flex list-disc flex-col gap-2">
-                      {Array.isArray(summary) ? (
-                        summary.map(item => (
-                          {item}
-                        ))
-                      ) : (
-                        <li>{summary}</li>
-                      )}
-                    </ul>
-                  </div>
-                )}
-
-                {responsibilities && (
-                <div class="flex relative flex-col print:!h-auto gap-4 print:gap-2">
-                {responsibilities && (
-                  <div class="flex flex-col gap-1">
-                    <h4>Responsibilities:</h4>
-                    <ul class="text-skin-muted [&>li]:ml-4 flex list-disc flex-col gap-2">
-                      {responsibilities.map(responsibility => (
-                        <li>{responsibility}</li>
-                      ))}
-                    </ul>
-                  </div>
-                )}
-
-
-                </div>
-                )}
-
-                <ul class="flex print:hidden flex-wrap gap-2" aria-label="Technologies used">
-                  {skills && Object.entries(skills).map(([label, icon]) =>  (
-                      <li class="bg-skin-button-accent/20 border-skin-hue/20 text-skin-hue print:p-0 print:bg-transparent print:text-zinc-800 flex gap-1 items-center border-solid print:border-none border rounded-md px-2 py-0.5 text-xs backdrop-blur-sm">
-                        {icon && <Icon name={icon} width={16} height={16} />} <span>{label}</span>
-                      </li>
-                    )
-                  )
-                  }
-                </ul>
-              </div>
-            </div>
-        </div>
+<Section id="experience" title="Experience">
+  <ol class="relative ml-1.5 flex flex-col gap-10 border-l border-skin-muted pl-6">
+    {
+      work.map(({ name, position, location, startDate, endDate, context, highlights, tech }) => (
+        <li class="relative">
+          <span
+            class="absolute -left-[1.95rem] top-1.5 size-3 rounded-full bg-skin-hue ring-4 ring-skin-fill"
+            aria-hidden="true"
+          />
+          <h3 class="text-lg font-semibold leading-snug">
+            {name}
+            <span class="font-normal text-skin-muted"> · </span>
+            {position}
+          </h3>
+          <p class="mt-0.5 text-xs text-skin-muted">
+            <time datetime={startDate}>{monthYear(startDate)}</time> –{" "}
+            {endDate ? <time datetime={endDate}>{monthYear(endDate)}</time> : "Present"}
+            <span aria-hidden="true"> · </span>
+            {location}
+          </p>
+          {context && <p class="mt-2 text-sm text-skin-muted">{context}</p>}
+          <ul class="mt-3 flex flex-col gap-1.5 text-sm">
+            {highlights.map((highlight) => (
+              <li class="flex gap-2">
+                <span class="text-skin-hue" aria-hidden="true">
+                  •
+                </span>
+                <span>{highlight}</span>
+              </li>
+            ))}
+          </ul>
+          {companiesWithProjects.has(name) && (
+            <a
+              href="#projects"
+              data-show-company={name}
+              class="mt-3 inline-flex items-center gap-1 text-sm font-medium text-skin-hue hover:underline print:hidden"
+            >
+              {name} projects
+              <Icon name="ri:arrow-right-line" width={16} height={16} aria-hidden="true" />
+            </a>
+          )}
+          <ul class="mt-3 flex flex-wrap gap-1.5" aria-label={`Main tools at ${name}`}>
+            {tech.map(({ name: tool, icon }) => (
+              <li class="flex items-center gap-1 rounded-md border border-skin-hue/20 bg-skin-button-accent/10 px-2 py-0.5 text-xs text-skin-hue">
+                {icon && <Icon name={icon} width={14} height={14} aria-hidden="true" />}
+                <span>{tool}</span>
+              </li>
+            ))}
+          </ul>
         </li>
-      )
-    })}
-  </ul>
+      ))
+    }
+  </ol>
 </Section>
-
-<style>
-  li::marker {
-    @apply text-skin-hue
-  }
-</style>
