@@ -65,19 +65,27 @@ interface Work {
   tech: Array<Tool>;
 }
 
+interface Metric {
+  value: string;
+  label: string;
+}
+
 interface ProfessionalProject {
   name: string;
+  /** One sentence for the project card, about 90 characters. The full case study opens in a dialog. */
+  summary: string;
   company: string;
   /** From `my_role` in the project file. */
   role: string;
   /** From the project file's front matter, primary track first. Filters use the first one. */
   tracks: Array<Track>;
-  /** Featured projects get a full card with technical details. */
+  /** Featured projects are listed first and have technical details in their case study. */
   featured: boolean;
-  metric?: { value: string; label: string };
+  metric?: Metric;
   problem: string;
   built: Array<string>;
   outcome: string;
+  /** Most telling tools first: the card shows the first four. */
   stack: Array<string>;
   /** Featured projects only: 3 to 5 points from the project file's Details section. */
   details?: Array<string>;
@@ -85,6 +93,13 @@ interface ProfessionalProject {
 
 interface Project {
   name: string;
+  /** Short label above the card title, such as "Desktop app". */
+  category: string;
+  /** One sentence for the project card, about 90 characters. */
+  summary: string;
+  metric?: Metric;
+  /** Most telling tools first: the card shows the first four. */
+  stack: Array<string>;
   isActive: boolean;
   description: string;
   highlights: Array<string>;

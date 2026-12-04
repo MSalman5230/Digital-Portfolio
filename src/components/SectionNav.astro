@@ -1,0 +1,77 @@
+---
+// Section links for the sticky sidebar on wide screens. The link for the section in view is marked current.
+const sections = [
+  { id: "about", label: "About" },
+  { id: "what-i-do", label: "What I do" },
+  { id: "experience", label: "Experience" },
+  { id: "projects", label: "Professional projects" },
+  { id: "personal-projects", label: "Personal projects" },
+  { id: "skills", label: "Skills" },
+  { id: "education", label: "Education" },
+];
+---
+
+<nav aria-label="Sections" class="hidden lg:block print:hidden">
+  <ul class="flex flex-col">
+    {
+      sections.map(({ id, label }) => (
+        <li>
+          <a
+            href={`#${id}`}
+            data-section-link
+            class="group flex items-center gap-3 py-1 text-sm text-skin-muted transition-colors hover:text-skin-base aria-[current=true]:font-medium aria-[current=true]:text-skin-base"
+          >
+            <span
+              class="h-px w-6 bg-current transition-all duration-200 group-hover:w-10 group-aria-[current=true]:w-10 group-aria-[current=true]:bg-skin-hue"
+              aria-hidden="true"
+            />
+            {label}
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+</nav>
+
+<script>
+  // Mark the link of the last section whose top has passed the upper third of the screen.
+  const links = Array.from(
+    document.querySelectorAll<HTMLAnchorElement>("a[data-section-link]"),
+  );
+  const sections = links
+    .map((link) => document.getElementById(link.hash.slice(1)))
+    .filter((section): section is HTMLElement => section !== null);
+
+  let queued = false;
+
+  const update = () => {
+    queued = false;
+    const line = window.innerHeight / 3;
+    let current = sections[0];
+    for (const section of sections) {
+      if (section.getBoundingClientRect().top <= line) current = section;
+    }
+    // The last sections may be too short to reach the line, so the bottom of the page selects the last one.
+    if (
+      window.innerHeight + window.scrollY >=
+      document.documentElement.scrollHeight - 4
+    ) {
+      current = sections[sections.length - 1];
+    }
+    for (const link of links) {
+      if (link.hash === `#${current?.id}`)
+        link.setAttribute("aria-current", "true");
+      else link.removeAttribute("aria-current");
+    }
+  };
+
+  const queue = () => {
+    if (queued) return;
+    queued = true;
+    requestAnimationFrame(update);
+  };
+
+  window.addEventListener("scroll", queue, { passive: true });
+  window.addEventListener("resize", queue);
+  update();
+</script>

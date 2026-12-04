@@ -128,6 +128,7 @@
   "professionalProjects": [
     {
       "name": "On-Premises RAG and AI Agent Platform",
+      "summary": "A private AI assistant over a client's Slack, Confluence and Drive, with every model running on its own GPUs.",
       "company": "Helixiora",
       "role": "Designed the architecture and led development across backend, frontend, pipelines and model serving",
       "tracks": ["ai", "fullstack", "data"],
@@ -141,7 +142,7 @@
         "Prometheus and Grafana monitoring, and security through a firewall, an API gateway, an internal DNS resolver and Tailscale"
       ],
       "outcome": "The client got a private AI assistant over its own business knowledge, with no data or AI processing leaving its environment.",
-      "stack": ["Python", "FastAPI", "Next.js", "Tailwind CSS", "LangChain", "Dagster", "vLLM", "llama.cpp", "Qwen", "Gemma", "NVIDIA RTX 6000", "MCP", "OAuth", "Prometheus", "Grafana", "Tailscale"],
+      "stack": ["Python", "LangChain", "vLLM", "Dagster", "FastAPI", "Next.js", "Tailwind CSS", "llama.cpp", "Qwen", "Gemma", "NVIDIA RTX 6000", "MCP", "OAuth", "Prometheus", "Grafana", "Tailscale"],
       "details": [
         "Incremental indexing: source versions and content hashes mean only new or changed documents are processed, and embedding-model versions are tracked so incompatible vectors never mix in one index.",
         "Access isolation: workspace, user and permission metadata is applied as filters at retrieval, so each user only sees content they can access, and disconnecting a source removes it from search.",
@@ -152,6 +153,7 @@
     },
     {
       "name": "RAG Evaluation Tool",
+      "summary": "Retrieval and answer-quality tests that run on every pull request as a required check.",
       "company": "Helixiora",
       "role": "Designed and built the evaluation tool and made it a required pull request check in the platform's GitHub Actions CI",
       "tracks": ["ai", "fullstack", "data"],
@@ -164,7 +166,7 @@
         "A pull request comment comparing the results with the last run on the main branch"
       ],
       "outcome": "Drops in answer quality are caught before merging. It is a required check, so no change to chunking, retrieval or prompts reaches the main branch without being tested on the same questions.",
-      "stack": ["Python", "pytest", "GitHub Actions", "Docker Compose", "FastAPI", "Qwen", "Gemma", "LLM-as-a-judge"],
+      "stack": ["Python", "pytest", "LLM-as-a-judge", "GitHub Actions", "Docker Compose", "FastAPI", "Qwen", "Gemma"],
       "details": [
         "Failure stages: each failing question is labelled as a retrieval miss, dropped from context, or a generation error, so reviewers know where it broke.",
         "No leakage: test cases stay with the evaluator and are never indexed or sent to the answering model, so a test can't pass by retrieving its own expected answer.",
@@ -175,6 +177,7 @@
     },
     {
       "name": "Inappropriate Language Filter with LLM Fine-Tuning",
+      "summary": "A small fine-tuned LLM that flags inappropriate language in under a second, at low cost.",
       "company": "Helixiora",
       "role": "Owned the workflow from data preparation to fine-tuning, evaluation and implementation",
       "tracks": ["ai", "data", "fullstack"],
@@ -198,6 +201,7 @@
     },
     {
       "name": "AI Mental-Health App and Admin Dashboard",
+      "summary": "An AI mental-health support app for iOS and Android, with a Next.js admin dashboard.",
       "company": "Helixiora",
       "role": "Led development, from design to deployment, in one month",
       "tracks": ["fullstack", "ai"],
@@ -221,6 +225,7 @@
     },
     {
       "name": "IoT Sensor Data Pipeline Optimization",
+      "summary": "Moved an agritech client's timing-out sensor pipeline to Azure Databricks and Delta Lake.",
       "company": "Helixiora",
       "role": "Proposed the Databricks approach and implemented the pipeline",
       "tracks": ["data", "ai", "fullstack"],
@@ -246,6 +251,7 @@
     },
     {
       "name": "Hospitality Sales and Workforce Dashboard",
+      "summary": "Combined HR, workforce and ordering data into one Power BI view of sales and staffing.",
       "company": "Helixiora",
       "role": "Designed the integration, built the pipelines and modelled the reports",
       "tracks": ["data", "ai", "fullstack"],
@@ -269,6 +275,7 @@
     },
     {
       "name": "BI and Analytics Platform",
+      "summary": "Built Vaultoro's first data warehouse and dashboards, replacing manual Excel reporting.",
       "company": "Vaultoro",
       "role": "Owned design and delivery of the warehouse, pipelines, orchestration and dashboards",
       "tracks": ["data", "ai", "fullstack"],
@@ -293,6 +300,7 @@
     },
     {
       "name": "Fraud and Money Laundering Detection",
+      "summary": "A rule engine that flags likely fraud and money laundering from users' transaction history.",
       "company": "Vaultoro",
       "role": "Owned technical design and implementation; a financial expert defined the indicators with me",
       "tracks": ["data", "ai", "fullstack"],
@@ -316,6 +324,7 @@
     },
     {
       "name": "Beweginc Employee Wellbeing Platform",
+      "summary": "An employee wellbeing app where activities and challenges count towards company charity campaigns.",
       "company": "Helixiora",
       "role": "Led development of the mobile app, admin dashboard and backend",
       "tracks": ["fullstack", "ai", "data"],
@@ -330,6 +339,7 @@
     },
     {
       "name": "Investment App Backend and BI",
+      "summary": "The shared FastAPI backend and BI pipeline for Vaultoro's mobile and web investment app.",
       "company": "Vaultoro",
       "role": "Owned backend architecture, MongoDB design and BI in a 4-person team; the other developers built the mobile and web frontends",
       "tracks": ["fullstack", "ai", "data"],
@@ -345,6 +355,7 @@
     },
     {
       "name": "RAG Chatbots and AI Agents for Clients",
+      "summary": "Document chatbots and agents for clients in different sectors, over their Slack and Drive content.",
       "company": "Helixiora",
       "role": "Built each chatbot, from data connectors and retrieval to the agent and its deployment, and maintain them",
       "tracks": ["ai", "fullstack"],
@@ -360,6 +371,7 @@
     },
     {
       "name": "Sanctions List Screening",
+      "summary": "A Scrapy pipeline that screens every new signup against official sanctions lists.",
       "company": "Vaultoro",
       "role": "Built the Scrapy pipeline that collects the sanctions lists and loads them into the database used to screen signups",
       "tracks": ["data", "fullstack", "ai"],
@@ -374,6 +386,7 @@
     },
     {
       "name": "High-Value Client Prediction",
+      "summary": "A Random Forest model that spots likely high-value customers soon after they sign up.",
       "company": "Vaultoro",
       "role": "Built the model and the data behind it",
       "tracks": ["data", "ai"],
@@ -387,6 +400,7 @@
     },
     {
       "name": "Platform Containerisation, CI and Logging",
+      "summary": "Docker, Kubernetes and Cloud Build deployments, with central logging, for Vaultoro's services.",
       "company": "Vaultoro",
       "role": "Wrote the Dockerfiles and managed CI in Cloud Build for the platform's services",
       "tracks": ["data", "ai", "fullstack"],
@@ -403,6 +417,10 @@
   "projects": [
     {
       "name": "Poke-RL: Pokémon Battle AI",
+      "category": "Reinforcement learning",
+      "summary": "A reinforcement learning bot that plays full Pokémon battles, trained with imitation learning and PPO.",
+      "metric": { "value": "1680 Elo", "label": "Master rank, 60% win rate" },
+      "stack": ["Python", "PyTorch", "Gymnasium", "Pokémon Showdown"],
       "isActive": true,
       "description": "An offline reinforcement learning bot for Pokémon Champions singles battles. It plays complete battles: team preview, lead selection, moves, switches and Mega Evolution. It learns from demonstrations first, then improves with PPO in thousands of simulated battles.",
       "highlights": [
@@ -420,6 +438,9 @@
     },
     {
       "name": "FM SaveLens 27",
+      "category": "Desktop app",
+      "summary": "A read-only Football Manager 27 save reader for searching, filtering and comparing every player.",
+      "stack": ["Rust", "Tauri", "React", "Tailwind CSS", "shadcn/ui"],
       "isActive": true,
       "description": "A local, read-only save reader for Football Manager 27. It parses the game's binary save file with a Rust service and lets you search, filter and compare every player through a React interface, as a Tauri desktop app or in the browser.",
       "highlights": [
@@ -435,6 +456,9 @@
     },
     {
       "name": "Adwam: Sunnah Reminders",
+      "category": "Android app",
+      "summary": "An offline-first Android app with Sunnah and prayer reminders timed to your Hijri date and city.",
+      "stack": ["Expo", "React Native", "TypeScript", "Supabase"],
       "isActive": true,
       "description": "An Android app that reminds you of Sunnah practices and Fard prayers, timed to your Hijri date and local prayer times. It needs no account, works offline after setup, and is in testing on Google Play.",
       "highlights": [

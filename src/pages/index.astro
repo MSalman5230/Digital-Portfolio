@@ -10,6 +10,7 @@ import Projects from "@/components/sections/Projects.astro";
 import Skills from "@/components/sections/Skills.astro";
 import WhatIDo from "@/components/sections/WhatIDo.astro";
 
+import SectionNav from "@/components/SectionNav.astro";
 import ThemeSwitch from "@/components/ThemeSwitch.astro";
 
 import { basics } from "@cv";
@@ -21,12 +22,16 @@ const { name, label } = basics;
   <main
     class="relative mx-auto grid w-full max-w-7xl gap-12 px-4 py-12 sm:px-8 lg:grid-cols-6 lg:gap-16 lg:p-16 xl:gap-20 print:block print:max-w-none print:p-0"
   >
-    <aside class="slide-enter flex flex-col gap-8 lg:col-span-2">
-      <Hero />
-      <About />
-      <ThemeSwitch />
+    <aside class="slide-enter lg:col-span-2">
+      <!-- Stays in view on wide, tall screens (see .sidebar below), so the left column isn't empty. -->
+      <div class="sidebar flex flex-col gap-8">
+        <Hero />
+        <SectionNav />
+        <ThemeSwitch />
+      </div>
     </aside>
     <div class="slide-enter-content min-w-0 space-y-16 lg:col-span-4 print:mt-8 print:space-y-8">
+      <About />
       <WhatIDo />
       <Experience />
       <ProfessionalProjects />
@@ -96,6 +101,17 @@ const { name, label } = basics;
     }
     .slide-enter-content > *:nth-child(6) {
       --enter-stage: 6 !important;
+    }
+    .slide-enter-content > *:nth-child(7) {
+      --enter-stage: 7 !important;
+    }
+  }
+
+  /* Only when the whole sidebar fits on screen; shorter screens scroll it with the page. */
+  @media (min-width: 1024px) and (min-height: 760px) {
+    .sidebar {
+      position: sticky;
+      top: 4rem;
     }
   }
 

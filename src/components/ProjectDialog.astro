@@ -1,0 +1,193 @@
+---
+// A project's full case study in a modal dialog, opened by the ProjectCard with the same id.
+// The dialog's id is also a shareable link: msalman.cc/#<id> opens it on load.
+// On paper the dialogs print inline in place of the cards.
+import { Icon } from "astro-icon/components";
+
+interface Props {
+  id: string;
+  eyebrow: string;
+  name: string;
+  subtitle?: string;
+}
+
+const { id, eyebrow, name, subtitle } = Astro.props;
+---
+
+<dialog
+  id={id}
+  data-case-study
+  aria-labelledby={`${id}-title`}
+  class="case-study m-auto w-full max-w-2xl overflow-y-auto overscroll-contain rounded-xl bg-skin-fill p-0 text-skin-base shadow-2xl ring-1 ring-skin-muted backdrop:bg-black/50 backdrop:backdrop-blur-sm max-sm:h-full max-sm:max-h-full max-sm:max-w-full max-sm:rounded-none sm:max-h-[85vh]"
+>
+  <div class="flex min-h-full flex-col">
+    <header
+      class="sticky top-0 z-10 flex items-start justify-between gap-4 border-b border-skin-muted bg-skin-fill px-5 py-4 sm:px-6 print:static print:border-0 print:px-0"
+    >
+      <div class="flex flex-col gap-1">
+        <p class="text-xs font-semibold uppercase tracking-wide text-skin-hue">
+          {eyebrow}
+        </p>
+        <h3
+          id={`${id}-title`}
+          class="text-xl font-semibold leading-snug sm:text-2xl"
+        >
+          {name}
+        </h3>
+        {subtitle && <p class="text-xs text-skin-muted">{subtitle}</p>}
+        <slot name="actions" />
+      </div>
+      <button
+        type="button"
+        data-close-case
+        aria-label="Close"
+        title="Close (Esc)"
+        class="-mr-1.5 shrink-0 rounded-md p-1.5 text-skin-muted transition-colors hover:bg-skin-button-muted hover:text-skin-base focus-visible:outline focus-visible:outline-2 focus-visible:outline-skin-hue print:hidden"
+      >
+        <Icon name="mdi:close" width={22} height={22} aria-hidden="true" />
+      </button>
+    </header>
+    <div
+      class="flex flex-col gap-5 px-5 py-5 text-sm sm:px-6 sm:pb-7 print:px-0"
+    >
+      <slot />
+    </div>
+  </div>
+</dialog>
+
+<style is:global>
+  /* Keep the page from scrolling behind an open case study. */
+  html:has(dialog.case-study[open]) {
+    overflow: hidden;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    dialog.case-study[open] {
+      animation: case-study-in 200ms ease-out;
+    }
+
+    dialog.case-study[open]::backdrop {
+      animation: case-study-fade 200ms ease-out;
+    }
+  }
+
+  @keyframes case-study-in {
+    from {
+      opacity: 0;
+      transform: translateY(12px) scale(0.98);
+    }
+  }
+
+  @keyframes case-study-fade {
+    from {
+      opacity: 0;
+    }
+  }
+
+  @media print {
+    /* Print every case study in full, in place of its card. */
+    dialog.case-study {
+      display: block !important;
+      position: static !important;
+      width: auto !important;
+      height: auto !important;
+      max-width: none !important;
+      max-height: none !important;
+      overflow: visible !important;
+      margin: 0 0 1.5rem !important;
+      box-shadow: none !important;
+      border-radius: 0 !important;
+      background: transparent !important;
+      animation: none !important;
+    }
+
+    [data-project-card] {
+      display: none !important;
+    }
+  }
+</style>
+
+<script>
+  // Open, close and link case studies. The URL hash follows the open dialog, so a case study can be
+  // shared, opened in a new tab, and closed with the browser's back button.
+  const dialogs = Array.from(
+    document.querySelectorAll<HTMLDialogElement>("dialog[data-case-study]"),
+  );
+  const byId = new Map(dialogs.map((dialog) => [dialog.id, dialog]));
+  const fromHash = () => byId.get(decodeURIComponent(location.hash.slice(1)));
+
+  // The id of the dialog whose hash this page pushed onto history, so closing it can go back.
+  let pushed: string | null = null;
+
+  const open = (dialog: HTMLDialogElement, push: boolean) => {
+    if (dialog.open) return;
+    dialog.showModal();
+    if (push && location.hash !== `#${dialog.id}`) {
+      history.pushState(null, "", `#${dialog.id}`);
+      pushed = dialog.id;
+    }
+  };
+
+  for (const dialog of dialogs) {
+    dialog
+      .querySelector("[data-close-case]")
+      ?.addEventListener("click", () => dialog.close());
+
+    // A click on the backdrop lands on the dialog itself, outside its box.
+    dialog.addEventListener("click", (event) => {
+      if (event.target !== dialog) return;
+      const box = dialog.getBoundingClientRect();
+      const inside =
+        event.clientX >= box.left &&
+        event.clientX <= box.right &&
+        event.clientY >= box.top &&
+        event.clientY <= box.bottom;
+      if (!inside) dialog.close();
+    });
+
+    dialog.addEventListener("close", () => {
+      // Already gone from the URL when the back button closed it.
+      if (location.hash !== `#${dialog.id}`) return;
+      if (pushed === dialog.id) {
+        pushed = null;
+        history.back();
+      } else {
+        history.replaceState(null, "", location.pathname + location.search);
+      }
+    });
+  }
+
+  for (const trigger of document.querySelectorAll<HTMLAnchorElement>(
+    "a[data-open-case]",
+  )) {
+    trigger.addEventListener("click", (event) => {
+      // Let Ctrl/Cmd/Shift-click open the link in a new tab or window.
+      if (
+        event.button !== 0 ||
+        event.metaKey ||
+        event.ctrlKey ||
+        event.shiftKey ||
+        event.altKey
+      )
+        return;
+      const dialog = byId.get(trigger.hash.slice(1));
+      if (!dialog) return;
+      event.preventDefault();
+      open(dialog, true);
+    });
+  }
+
+  window.addEventListener("popstate", () => {
+    const target = fromHash();
+    for (const dialog of dialogs) {
+      if (dialog !== target && dialog.open) dialog.close();
+    }
+    if (target && !target.open) {
+      target.showModal();
+      pushed = target.id;
+    }
+  });
+
+  const initial = fromHash();
+  if (initial) open(initial, false);
+</script>
